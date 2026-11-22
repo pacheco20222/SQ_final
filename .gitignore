@@ -1,0 +1,12 @@
+node_modules/
+coverage/
+cypress/videos/
+cypress/screenshots/
+*.env
+.env*
+!*.example
+cypress.env.json
+api-postman/*_local.postman_environment.json
+!api-postman/*.example.json
+.DS_Store
+*.zip
