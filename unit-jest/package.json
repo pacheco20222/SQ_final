@@ -1,0 +1,19 @@
+{
+  "name": "sq-heliofi-unit-jest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unit level (Jest) - HelioFi business logic: bill periods parser, proposal form validation, Growatt batch registration",
+  "scripts": {
+    "test": "jest",
+    "test:smoke": "jest __tests__/smoke",
+    "test:regression": "jest __tests__/regression",
+    "test:coverage": "jest --coverage"
+  },
+  "devDependencies": {
+    "@babel/core": "7.29.13",
+    "@babel/preset-env": "7.29.7",
+    "@babel/preset-typescript": "7.29.7",
+    "babel-jest": "30.5.2",
+    "jest": "30.5.2"
+  }
+}
