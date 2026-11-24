@@ -13,7 +13,7 @@
 | **Fed Back Into Regression** | **`UI-RG-13`** (`ui-cypress/cypress/e2e/regression/clients_crud_and_validation.cy.js`) |
 
 ## Preconditions
-1. Authenticated as an active `INSTALLER` (`jrp2022@gmail.com`).
+1. Authenticated as an active `INSTALLER` (local installer account, address redacted).
 2. Navigated to **Comercial → Clientes** (`/quoting/clients`).
 
 ## Steps to Reproduce

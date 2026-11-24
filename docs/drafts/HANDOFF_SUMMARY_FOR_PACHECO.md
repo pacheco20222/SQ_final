@@ -54,7 +54,7 @@ Per Section B0/A0, minimal `data-test="..."` attributes were added to 9 componen
    ```bash
    cd ui-cypress
    cp cypress.env.example.json cypress.env.json
-   # Set installerEmail ("jrp2022@gmail.com") and installerPassword in cypress.env.json
+   # Set installerEmail and installerPassword (QA installer) in cypress.env.json
    npm install
    npm run cy:smoke
    npm run cy:regression

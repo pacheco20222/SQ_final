@@ -9,7 +9,7 @@
   - OS: Linux x86_64
   - Node.js: `v26.10.0` | npm: `12.2.0`
   - Cypress: `16.3.0` (headless Electron 150)
-  - Database seed: `heliofi_local_20261120_191730.dump` (60 solar assets, 4 role-separated users, seeded installer `jrp2022@gmail.com`).
+  - Database seed: `heliofi_local_20261120_191730.dump` (60 solar assets, 4 role-separated users, seeded installer `<installer account, redacted>`).
 
 ## 2. Selector Strategy & Justifications (Brief Section 4.F)
 Because HelioFi is our team's own repository (`heliofi_frontend`, branch `ordinario`), we added explicit `data-test="..."` attributes to the interactive elements under test and enforced a strict 4-tier selector hierarchy inside `ui-cypress/cypress/pages/` (single source of truth for selectors):
