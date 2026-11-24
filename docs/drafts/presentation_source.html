@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SQ Presentation</title>
+<style>
+  @page { size: 1280pt 720pt; margin: 0; }
+  :root { --bg:#0b1220; --card:#121b2e; --line:#26324a; --text:#e6edf6; --muted:#9aa7bd;
+          --teal:#19c3a3; --green:#3ddc84; --blue:#3fb4f2; --pink:#f0729a; --amber:#f2a93b; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: "Helvetica Neue", Arial, sans-serif; }
+  .slide { width: 1280pt; height: 720pt; padding: 34pt 56pt 0; position: relative; overflow: hidden;
+           page-break-after: always; border-top: 7pt solid var(--teal); }
+  .kicker { color: var(--teal); font-size: 20pt; letter-spacing: .5pt; text-transform: uppercase; }
+  h1 { font-size: 40pt; font-weight: 400; margin: 6pt 0 18pt; padding-bottom: 14pt; border-bottom: 1.5pt solid var(--line); }
+  .foot { position: absolute; left: 56pt; right: 56pt; bottom: 22pt; display: flex; justify-content: space-between;
+          color: var(--muted); font-size: 20pt; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26pt; }
+  .card { background: var(--card); border: 1.5pt solid var(--line); border-radius: 12pt; padding: 18pt 22pt; }
+  .card h3 { font-size: 30pt; font-weight: 400; margin-bottom: 10pt; }
+  ul { list-style: none; }
+  li { font-size: 26pt; line-height: 1.55; padding-left: 22pt; position: relative; }
+  li::before { content: "●"; position: absolute; left: 0; font-size: 14pt; top: 7pt; color: var(--teal); }
+  .g { border-color: var(--green); } .g h3, .g li::before { color: var(--green); }
+  .b { border-color: var(--blue); }  .b h3, .b li::before { color: var(--blue); }
+  .p { border-color: var(--pink); }  .p h3, .p li::before { color: var(--pink); }
+  .a { border-color: var(--amber); } .a h3, .a li::before { color: var(--amber); }
+  code { font-family: Menlo, monospace; font-size: 22pt; color: var(--teal); }
+  table { width: 100%; border-collapse: collapse; font-size: 25pt; }
+  th { text-align: left; color: var(--teal); font-weight: 400; padding: 8pt 10pt; border-bottom: 1.5pt solid var(--line); }
+  td:first-child, td:nth-child(3) { white-space: nowrap; }
+  td { padding: 13pt 10pt; border-bottom: 1pt solid var(--line); vertical-align: top; }
+  .crit { color: var(--pink); } .high { color: var(--amber); } .med { color: var(--blue); }
+  .pyr { display: flex; flex-direction: column; align-items: center; gap: 12pt; }
+  .tier { text-align: center; border-radius: 12pt; padding: 10pt 18pt; background: var(--card); border: 1.5pt solid; }
+  .tier b { display: block; font-size: 25pt; font-weight: 400; }
+  .tier span { font-size: 21pt; }
+  .big { font-size: 34pt; color: var(--teal); }
+</style></head><body>
+
+<!-- 1 -->
+<section class="slide" style="display:flex;flex-direction:column;justify-content:center;padding-top:0">
+  <div class="kicker">Software Quality · Ordinary Project · Period 202660 · Group 1</div>
+  <h1 style="font-size:50pt;border:0;margin:18pt 0 8pt">Pyramid-Driven Quality: Test Strategy,<br>Automation &amp; Exploration of HelioFi OS</h1>
+  <div style="font-size:26pt;color:var(--muted);margin-bottom:40pt">System Under Test: HelioFi OS v2.0 (B2B solar fleet monitoring &amp; quoter)</div>
+  <div style="font-size:24pt;line-height:1.7">Team 14<br>
+    • Jose Ricardo Pacheco Chanico — Partner A: strategy, Jest, Postman/Newman<br>
+    • Patrick Rafael Ortiz Meron — Partner B: Cypress POM, exploratory, evidence</div>
+  <div class="foot"><span>Universidad Anáhuac Mayab · November 24, 2026</span><span>1 / 10</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">0:00–1:00 · SUT &amp; Scope</div><h1>System Under Test &amp; Architecture Coverage</h1>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20pt">
+    <div class="card p"><h3>React 18 UI · :5175</h3><ul><li>Cypress E2E</li><li>Exploratory (DevTools)</li></ul></div>
+    <div class="card b"><h3>Django DRF API · :8000</h3><ul><li>Postman + Newman</li><li>JWT roles, POISED</li></ul></div>
+    <div class="card a"><h3>PostgreSQL 16 + Redis</h3><ul><li>Persistence via API chain</li><li><code>seed_qa</code> known state</li></ul></div>
+  </div>
+  <div class="card g" style="margin:16pt 0"><ul><li><b style="font-weight:400;color:var(--green)">Jest:</b> CFE bill-period parser · proposal form validation · Growatt 429 retry</li></ul></div>
+  <div class="cols">
+    <div><div class="kicker" style="margin-bottom:6pt">In scope</div><ul><li>JWT auth &amp; role guards</li><li>Assets API CRUD + roles · CRM Clients</li><li>Bill parsing &amp; form validation</li></ul></div>
+    <div><div class="kicker" style="margin-bottom:6pt">Out of scope (justified)</div><ul><li>Live Huawei / Growatt clouds (quota)</li><li>Outbound email, Banxico/NASA</li><li>Production deploy (local only)</li></ul></div>
+  </div>
+  <div class="foot"><span>Software Quality (202660) · Group 1 · Team 14 · HelioFi OS</span><span>2 / 10</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">1:00–2:00 · Test Strategy</div><h1>Mike Cohn Testing Pyramid: Planned vs. Actual</h1>
+  <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:26pt;align-items:start">
+    <div class="pyr">
+      <div class="tier" style="border-color:var(--amber);width:58%"><span style="color:var(--amber)">Exploratory: 3 charters · 3 sessions</span></div>
+      <div class="tier" style="border-color:var(--pink);width:62%"><b style="color:var(--pink)">UI E2E (Cypress)</b><span>Plan 17 · Actual 18 (5 SM + 13 RG)</span></div>
+      <div class="tier" style="border-color:var(--blue);width:80%"><b style="color:var(--blue)">API (Postman + Newman)</b><span>24 (6 Smoke + 18 POISED) + CSV 10 rows</span></div>
+      <div class="tier" style="border-color:var(--green);width:100%"><b style="color:var(--green)">Unit Foundation (Jest)</b><span>26 (6 Smoke + 20 Regression) · 38 runs</span></div>
+    </div>
+    <div class="card"><h3 style="color:var(--teal)">Why 26 &gt; 24 &gt; 18?</h3><ul>
+      <li>Jest: 38 tests in 0.4 s</li><li>Newman: 25 requests in ~2 s</li><li>Cypress: 18 tests in ~20 s</li><li>Each level finds ~40% alone (Capers Jones)</li><li>+1 UI case from BUG-01</li></ul></div>
+  </div>
+  <div class="foot"><span>Software Quality (202660) · Group 1 · Team 14 · HelioFi OS</span><span>3 / 10</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">2:00–2:30 · Risk Analysis</div><h1>Top-5 Product Risks &amp; Traceability</h1>
+  <table>
+    <tr><th>Risk</th><th>Failure scenario</th><th>Impact</th><th>Levels &amp; cases</th></tr>
+    <tr><td>R-01</td><td>Auth/session bypass, bad token, injection</td><td class="crit">Critical</td><td>API-SM-01/06, RG-09/12 · UI-RG-01..06</td></tr>
+    <tr><td>R-02</td><td>Wrong CFE bill periods → wrong quote</td><td class="crit">Critical</td><td>Unit UT-SM-01..03, UT-RG-01..09</td></tr>
+    <tr><td>R-03</td><td>Invalid input accepted</td><td class="high">High</td><td>Unit + API (BUG-04..06) + UI-RG-07..10, 13</td></tr>
+    <tr><td>R-04</td><td>5xx / 429 lose plants or blank SPA</td><td class="high">High</td><td>Unit UT-RG-17..20 · UI-RG-11..13</td></tr>
+    <tr><td>R-05</td><td>Cross-tenant leak, mobile, ARIA gaps</td><td class="med">Medium</td><td>API-RG-07/10/11 · UI-SM-03 · CH-02/03</td></tr>
+  </table>
+  <div class="foot"><span>Software Quality (202660) · Group 1 · Team 14 · HelioFi OS</span><span>4 / 10</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">2:30–3:00 · Suite Design</div><h1>Smoke Gate vs. Regression Depth</h1>
+  <div class="cols">
+    <div class="card"><h3 style="color:var(--teal)">Smoke (build gate, 100% required)</h3><ul>
+      <li>Broad, shallow, critical flows</li><li>UT-SM-01: valid bill row parsed</li><li>API-SM-01: login returns token</li><li>UI-SM-02: installer signs in</li><li>Fail → regression does not run</li></ul></div>
+    <div class="card"><h3 style="color:var(--teal)">Regression (protection on change)</h3><ul>
+      <li>EP, BVA, decision table, state transition</li><li>UT-RG-02: 13 periods rejected (BVA)</li><li>API-RG-10: other tenant → 404</li><li>UI-RG-12: stubbed 500 + retry</li><li>UI-RG-13: guard from BUG-01</li></ul></div>
+  </div>
+  <div class="foot"><span>Software Quality (202660) · Group 1 · Team 14 · HelioFi OS</span><span>5 / 10</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker">Partner A · Unit &amp; API</div><h1>Lower Pyramid Levels: Jest &amp; Postman/Newman</h1>
+  <div class="cols">
+    <div class="card g"><h3>Unit — Jest</h3><ul>
+      <li>AAA · smoke / regression folders</li><li>Frozen + factory fixtures, hooks</li><li>Injected mocks: createAsset, sleepFn</li><li>test.each BVA · 13 matchers</li><li>CC: validateForm 12, parser 11</li><li><b style="font-weight:400;color:var(--green)">38/38 · 91.7% stmt · 84.9% branch</b></li></ul></div>
+    <div class="card b"><h3>API — Postman + Newman</h3><ul>
+      <li>v2.1 collection · role tokens</li><li>Status, body, header, &lt;800 ms, schema</li><li>POST → GET → PATCH → DELETE → 404</li><li>6 POISED folders + CSV 10 rows</li><li>Found BUG-04..06 → fixed → retest</li><li><b style="font-weight:400;color:var(--blue)">18 / 74 / 60 assertions pass</b></li></ul></div>
+  </div>
+  <div class="foot"><span>Software Quality (202660) · Group 1 · Team 14 · HelioFi OS</span><span>6 / 10</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">Partner B · E2E UI</div><h1>UI Level: Cypress 16.3 &amp; Page Object Model</h1>
+  <div class="cols">
+    <div class="card p"><h3>POM &amp; selectors</h3><ul>
+      <li>3 pages: Login, NavBar, Clients</li><li>Selectors only in pages/</li><li>[data-test] → #id → [role]</li><li>Spanish copy asserted as shown</li></ul></div>
+    <div class="card p"><h3>Commands &amp; factory</h3><ul>
+      <li>cy.login · cy.loginBySession</li><li>Factory cy.createClientEntity()</li><li>Dual cy.getByTest · child .normalizedText</li><li>Secrets via cy.env (log: false)</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:18pt"><ul>
+    <li>Fixtures: users.json (sync) + cy.fixture('clients') (async)</li>
+    <li>cy.intercept spies 201 / 200 / 204 · stubs 500 + retry, 401 expiry</li></ul></div>
+  <div class="foot"><span>Software Quality (202660) · Group 1 · Team 14 · HelioFi OS</span><span>7 / 10</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">3:00–9:00 · Live Demo</div><h1>Live Demo: Claude Code Runs Each Level, We Explain</h1>
+  <table>
+    <tr><th>Time</th><th>Level</th><th>Command (via <code>/sq-present</code>)</th></tr>
+    <tr><td>3:00–4:30</td><td>Unit (Jest)</td><td><code>test:smoke · test:regression · test:coverage</code></td></tr>
+    <tr><td>4:30–6:00</td><td>API (Newman)</td><td><code>api:smoke · api:regression · api:data</code></td></tr>
+    <tr><td>6:00–7:30</td><td>UI smoke gate</td><td><code>cy:smoke</code> — 5/5</td></tr>
+    <tr><td>7:30–9:00</td><td>UI regression + gate</td><td><code>cy:regression</code> — 13/13 · sq-auditor scorecard</td></tr>
+  </table>
+  <ul style="margin-top:20pt"><li>Real output only; passwords stay in git-ignored env files</li>
+    <li>Backup: evidence/ run outputs, HTML reports, screenshots</li></ul>
+  <div class="foot"><span>Software Quality (202660) · Group 1 · Team 14 · HelioFi OS</span><span>8 / 10</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kicker">9:00–9:30 · Exploratory</div><h1>Exploratory Charter CH-03 &amp; Regression Feedback</h1>
+  <div class="card" style="margin-bottom:18pt"><ul><li>Explore Client → Project flows and responsive tables with API/DB checks and Device Toolbar</li></ul></div>
+  <div class="cols">
+    <div class="card a"><h3>Heuristics &amp; DevTools</h3><ul>
+      <li>CRUD · Selection · Constraints</li><li>Follow the Data</li><li>Console, Network 400/409, Slow 3G</li><li>Cookies, 375×812, accessibility</li></ul></div>
+    <div class="card a"><h3>Findings → regression</h3><ul>
+      <li>BUG-01 (Medium): invited email locked</li><li>BUG-02 (Low): English 400 text</li><li>BUG-03 (Low): no role="alert"</li><li>BUG-01 → automated UI-RG-13</li></ul></div>
+  </div>
+  <div class="foot"><span>Software Quality (202660) · Group 1 · Team 14 · HelioFi OS</span><span>9 / 10</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="kicker">9:30–10:00 · Conclusions</div><h1>Execution Results, Metrics &amp; Next Steps</h1>
+  <div class="cols">
+    <div class="card"><h3 style="color:var(--teal)">Verified results (100% pass)</h3><ul>
+      <li>Unit 38/38 · 91.7% statements</li><li>API 18 + 74 + 60 assertions</li><li>UI 5/5 smoke · 13/13 regression</li><li>6 defects, 0 Critical open</li><li>AI use declared ≤ 40%</li></ul></div>
+    <div class="card"><h3 style="color:var(--teal)">Defects &amp; lessons</h3><ul>
+      <li>API: BUG-04..06 Major, fixed + retested</li><li>Exploratory: BUG-01..03 open (UX, a11y)</li><li>Automation catches rules; exploring finds UX</li><li>Next: fix BUG-01..03, CI smoke → regression</li></ul></div>
+  </div>
+  <div class="foot"><span>Software Quality (202660) · Group 1 · Team 14 · HelioFi OS</span><span>10 / 10</span></div>
+</section>
+</body></html>
