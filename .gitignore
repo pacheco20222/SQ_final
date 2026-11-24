@@ -21,3 +21,8 @@ api-postman/*_local.postman_environment.json
 .DS_Store
 Thumbs.db
 *.zip
+
+# Postman app local-workspace files (deliverable is the v2.1 JSON export)
+.postman/
+postman/
+api-postman/SQ_HelioFi/

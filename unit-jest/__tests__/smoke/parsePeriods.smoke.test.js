@@ -1,4 +1,3 @@
-// Smoke - parsePeriods: the critical happy path of CFE bill intake must work before regression runs.
 const { parsePeriods, normalizeDecimal } = require('../../src/parsePeriods');
 const { VALID_PERIOD_LINE } = require('../fixtures/proposal.fixture');
 

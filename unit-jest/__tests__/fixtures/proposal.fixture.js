@@ -1,5 +1,4 @@
-// Simple fixture: static, frozen reference data shared by many tests.
-// Object.freeze guarantees no test can mutate it and leak state into another test.
+// Simple fixture: frozen so no test can change it.
 
 const PLAN_NAMES = Object.freeze(['Plan Básico', 'Plan Plus']);
 
@@ -11,7 +10,7 @@ const validForm = Object.freeze({
   message: '',
 });
 
-// One CFE bimonthly period as the installer pastes it: start, end, kWh, billed MXN.
+// start, end, kWh, billed MXN
 const VALID_PERIOD_LINE = '2025-01-01,2025-02-28,350,420';
 
 module.exports = { PLAN_NAMES, validForm, VALID_PERIOD_LINE };

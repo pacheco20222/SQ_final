@@ -1,5 +1,4 @@
-// Babel lets Jest run the TypeScript sources copied from the HelioFi frontend:
-// preset-typescript strips the types, preset-env targets the running Node version.
+// Lets Jest run the TypeScript files copied from the frontend.
 module.exports = {
   presets: [
     ['@babel/preset-env', { targets: { node: 'current' } }],

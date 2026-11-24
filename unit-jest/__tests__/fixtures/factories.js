@@ -1,5 +1,4 @@
-// Dynamic fixtures (factory pattern): defaults + overrides, plus a counter so
-// every object built is unique and tests never depend on each other's data.
+// Factories: valid defaults + overrides, counter keeps each object unique.
 const { validForm } = require('./proposal.fixture');
 
 let formCount = 0;
@@ -15,7 +14,7 @@ const buildPeriodLine = (overrides = {}) => {
   return [period.start, period.end, period.kwh, period.billed].join(',');
 };
 
-// Shape of an HTTP error as the API layer rejects it (only what the module reads).
+// Same shape as an axios error, only the fields the module reads.
 const buildHttpError = (status, data) => ({ response: { status, data } });
 
 module.exports = { buildForm, buildPeriodLine, buildHttpError };

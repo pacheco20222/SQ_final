@@ -1,4 +1,4 @@
-(node:45206) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(node:88245) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
 (Use `node --trace-deprecation ...` to show where the warning was created)
 newman
 
@@ -6,25 +6,25 @@ SQ_HelioFi
 
 ❏ Regression / 00-Setup
 ↳ Setup - login installer
-  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 150ms]
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 149ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  Setup: login returns an access token
 
 ↳ Setup - login client
-  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.29kB, 143ms]
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.29kB, 136ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  Setup: login returns an access token
 
 ↳ Setup - login installer2
-  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 150ms]
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 138ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  Setup: login returns an access token
 
 ↳ Setup - find QA asset
-  GET http://localhost:8000/api/v1/assets/?search=QA-001 [200 OK, 1.36kB, 52ms]
+  GET http://localhost:8000/api/v1/assets/?search=QA-001 [200 OK, 1.36kB, 51ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  Setup: seeded QA-001 found
@@ -40,7 +40,7 @@ SQ_HelioFi
   ✓  Setup: chain asset created (POST)
 
 ↳ Setup - read chain asset id
-  GET http://localhost:8000/api/v1/assets/?search=QA-aa3c4678 [200 OK, 1.27kB, 64ms]
+  GET http://localhost:8000/api/v1/assets/?search=QA-407b0221 [200 OK, 1.27kB, 51ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  Setup: chain asset readable (GET) and id saved
@@ -51,13 +51,13 @@ SQ_HelioFi
   │ `Using "_" is deprecated. Use "require('lodash')" inst
   │ ead.`
   └
-  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 402B, 60ms]
+  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 402B, 52ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-02 [BVA][Negative] name longer than 255 chars is rejected
 
 ↳ API-RG-03 Empty body
-  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 431B, 56ms]
+  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 431B, 50ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-03 [EP][Negative] empty body lists the required fields
@@ -67,71 +67,71 @@ SQ_HelioFi
   │ `Using "_" is deprecated. Use "require('lodash')" inst
   │ ead.`
   └
-  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 417B, 60ms]
+  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 417B, 49ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-04 [BVA][Negative] negative capacity is rejected (BUG-04)
 
 ❏ Regression / O-Output
 ↳ API-RG-05 Asset JSON schema
-  GET http://localhost:8000/api/v1/assets/4102b6e8-047d-4594-8ef2-dd0e90061a3e/ [200 OK, 1.32kB, 72ms]
+  GET http://localhost:8000/api/v1/assets/4102b6e8-047d-4594-8ef2-dd0e90061a3e/ [200 OK, 1.32kB, 51ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-05 [POISED-Output][Positive] asset detail matches the JSON schema
 
 ↳ API-RG-06 Security headers and time
-  GET http://localhost:8000/api/v1/assets/ [200 OK, 3.13kB, 20ms]
+  GET http://localhost:8000/api/v1/assets/ [200 OK, 3.13kB, 15ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-06 [POISED-Output][Positive] security headers and response time
 
 ❏ Regression / I-Interoperability
 ↳ API-RG-07 Client sees installer asset
-  GET http://localhost:8000/api/v1/assets/4102b6e8-047d-4594-8ef2-dd0e90061a3e/ [200 OK, 1.32kB, 60ms]
+  GET http://localhost:8000/api/v1/assets/4102b6e8-047d-4594-8ef2-dd0e90061a3e/ [200 OK, 1.32kB, 50ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-07 [POISED-Interoperability][Positive] client sees the asset its installer owns
 
 ↳ API-RG-08 Readings ids and dates
-  GET http://localhost:8000/api/v1/monitoring/readings/?asset_id=4102b6e8-047d-4594-8ef2-dd0e90061a3e [200 OK, 2.38kB, 31ms]
+  GET http://localhost:8000/api/v1/monitoring/readings/?asset_id=4102b6e8-047d-4594-8ef2-dd0e90061a3e [200 OK, 2.79kB, 21ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-08 [POISED-Interoperability][Positive] readings reference the asset id and ISO-8601 timestamps
 
 ❏ Regression / S-Security
 ↳ API-RG-09 Invalid token
-  GET http://localhost:8000/api/v1/assets/ [401 Unauthorized, 551B, 52ms]
+  GET http://localhost:8000/api/v1/assets/ [401 Unauthorized, 551B, 47ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-09 [POISED-Security][Negative] invalid token is rejected
 
 ↳ API-RG-10 Other installer's asset
-  GET http://localhost:8000/api/v1/assets/4102b6e8-047d-4594-8ef2-dd0e90061a3e/ [404 Not Found, 402B, 60ms]
+  GET http://localhost:8000/api/v1/assets/4102b6e8-047d-4594-8ef2-dd0e90061a3e/ [404 Not Found, 402B, 54ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-10 [POISED-Security][Negative] installer cannot read another installer's asset
 
 ↳ API-RG-11 Client edits asset
-  PATCH http://localhost:8000/api/v1/assets/4102b6e8-047d-4594-8ef2-dd0e90061a3e/ [403 Forbidden, 414B, 51ms]
+  PATCH http://localhost:8000/api/v1/assets/4102b6e8-047d-4594-8ef2-dd0e90061a3e/ [403 Forbidden, 414B, 48ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-11 [POISED-Security][Negative] client cannot edit an asset
 
 ↳ API-RG-12 SQL injection search
-  GET http://localhost:8000/api/v1/assets/?search=' OR 1=1-- [200 OK, 382B, 60ms]
+  GET http://localhost:8000/api/v1/assets/?search=' OR 1=1-- [200 OK, 382B, 56ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-12 [Error Guessing][Negative] SQL-injection search returns nothing
 
 ❏ Regression / E-Errors
 ↳ API-RG-13 Unknown asset id
-  GET http://localhost:8000/api/v1/assets/00000000-0000-0000-0000-000000000000/ [404 Not Found, 402B, 62ms]
+  GET http://localhost:8000/api/v1/assets/00000000-0000-0000-0000-000000000000/ [404 Not Found, 402B, 54ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-13 [POISED-Errors][Negative] unknown asset id returns 404
 
 ↳ API-RG-14 PUT on collection
-  PUT http://localhost:8000/api/v1/assets/ [405 Method Not Allowed, 386B, 53ms]
+  PUT http://localhost:8000/api/v1/assets/ [405 Method Not Allowed, 386B, 51ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-14 [POISED-Errors][Negative] wrong method on the collection returns 405
@@ -141,7 +141,7 @@ SQ_HelioFi
   │ `Using "_" is deprecated. Use "require('lodash')" inst
   │ ead.`
   └
-  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 387B, 57ms]
+  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 387B, 53ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-15 [EP][Negative] invalid status enum is rejected
@@ -152,30 +152,30 @@ SQ_HelioFi
   │ `Using "_" is deprecated. Use "require('lodash')" inst
   │ ead.`
   └
-  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 422B, 18ms]
+  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 422B, 51ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-16 [POISED-Data][Negative] duplicate inverter serial is rejected (BUG-06)
 
 ↳ API-RG-17a PATCH chain asset
-  PATCH http://localhost:8000/api/v1/assets/f43893eb-f883-47fe-b084-4d7c7c670bcf/ [200 OK, 559B, 71ms]
+  PATCH http://localhost:8000/api/v1/assets/60ddac9d-27e6-44d6-86c5-a6818ece49db/ [200 OK, 559B, 62ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-17 [POISED-Data][Positive] PATCH is accepted
 
 ↳ API-RG-17b GET confirms PATCH
-  GET http://localhost:8000/api/v1/assets/f43893eb-f883-47fe-b084-4d7c7c670bcf/ [200 OK, 1.23kB, 63ms]
+  GET http://localhost:8000/api/v1/assets/60ddac9d-27e6-44d6-86c5-a6818ece49db/ [200 OK, 1.23kB, 55ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-17 [POISED-Data][Positive] PATCH change persists
 
 ↳ API-RG-18a DELETE chain asset
-  DELETE http://localhost:8000/api/v1/assets/f43893eb-f883-47fe-b084-4d7c7c670bcf/ [204 No Content, 319B, 67ms]
+  DELETE http://localhost:8000/api/v1/assets/60ddac9d-27e6-44d6-86c5-a6818ece49db/ [204 No Content, 319B, 55ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  API-RG-18 [POISED-Data][Positive] DELETE returns 204 No Content
 
 ↳ API-RG-18b GET after DELETE
-  GET http://localhost:8000/api/v1/assets/f43893eb-f883-47fe-b084-4d7c7c670bcf/ [404 Not Found, 402B, 53ms]
+  GET http://localhost:8000/api/v1/assets/60ddac9d-27e6-44d6-86c5-a6818ece49db/ [404 Not Found, 402B, 52ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-18 [POISED-Data][Positive] deleted asset is gone (404)
@@ -193,9 +193,9 @@ SQ_HelioFi
 ├─────────────────────────┼───────────────────┼───────────────────┤
 │              assertions │                74 │                 0 │
 ├─────────────────────────┴───────────────────┴───────────────────┤
-│ total run duration: 2.3s                                        │
+│ total run duration: 1918ms                                      │
 ├─────────────────────────────────────────────────────────────────┤
-│ total data received: 12.38kB (approx)                           │
+│ total data received: 12.79kB (approx)                           │
 ├─────────────────────────────────────────────────────────────────┤
-│ average response time: 65ms [min: 18ms, max: 150ms, s.d.: 33ms] │
+│ average response time: 60ms [min: 15ms, max: 149ms, s.d.: 31ms] │
 └─────────────────────────────────────────────────────────────────┘

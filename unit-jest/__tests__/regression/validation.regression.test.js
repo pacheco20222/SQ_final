@@ -1,5 +1,4 @@
-// Regression - validateForm / mapServerErrors (risk R4: invalid input accepted).
-// Limits mirror the backend serializer: name <= 120, phone 10..15 digits and <= 30 chars, message <= 1000.
+// R-03. Same limits as the backend: name 120, phone 10-15 digits, message 1000.
 const { validateForm, mapServerErrors } = require('../../src/validation');
 const { publicStrings } = require('../../src/strings');
 const { PLAN_NAMES } = require('../fixtures/proposal.fixture');
@@ -9,7 +8,6 @@ describe('Regression - validateForm', () => {
   let form;
 
   beforeEach(() => {
-    // Arrange (shared): a fresh, unique valid form for every test
     form = buildForm();
   });
 
@@ -55,7 +53,7 @@ describe('Regression - validateForm', () => {
     });
 
     test('UT-RG-12 [EP][Positive] accepts a formatted Mexican phone', () => {
-      // Arrange: 12 digits plus allowed symbols + ( ) space -
+      // Arrange
       const values = { ...form, client_phone: '+52 (999) 123-4567' };
       // Act
       const errors = validateForm(values, PLAN_NAMES);

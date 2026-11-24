@@ -1,4 +1,4 @@
-// Regression - parsePeriods (risk R3: wrong bill periods -> wrong consumption, sizing and quote).
+// R-02: wrong bill periods lead to a wrong quote.
 const { parsePeriods, normalizeDecimal } = require('../../src/parsePeriods');
 const { VALID_PERIOD_LINE } = require('../fixtures/proposal.fixture');
 const { buildPeriodLine } = require('../fixtures/factories');
@@ -8,7 +8,7 @@ describe('Regression - parsePeriods', () => {
   let thirteenLines;
 
   beforeAll(() => {
-    // Arrange (shared, built once): CFE bills hold at most 12 periods, so 12 and 13 are the boundaries
+    // built once: max is 12 periods, so 12 and 13 are the boundaries
     const lines = Array.from({ length: 13 }, () => buildPeriodLine());
     twelveLines = lines.slice(0, 12).join('\n');
     thirteenLines = lines.join('\n');
@@ -53,7 +53,7 @@ describe('Regression - parsePeriods', () => {
       expect(result.errors).toEqual(expectedErrors);
     });
 
-    // Decision table: the checks run in order start -> end -> kWh -> billed; the first failing one is reported.
+    // checks run start -> end -> kWh -> billed, first failure wins
     test.each([
       ['bad start', 'bad,2025-02-28,350,420', 'startDate'],
       ['bad end', '2025-01-01,bad,350,420', 'endDate'],

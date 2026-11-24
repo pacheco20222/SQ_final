@@ -1,6 +1,5 @@
-// Regression - registerGrowattPlants (risk R5: rate limit loses plants during registration).
-// State machine per plant: creating -> (429) waiting_rate_limit -> creating -> created | failed.
-// createAsset and sleepFn are injected mocks: no real HTTP and no real 60 s wait.
+// R-04. Per plant: creating -> (429) waiting_rate_limit -> creating -> created | failed.
+// createAsset and sleepFn are mocks: no HTTP, no real 60 s wait.
 const { registerGrowattPlants, hasPendingLocationOrCapacity } = require('../../src/registerGrowattPlants');
 const { buildHttpError } = require('../fixtures/factories');
 
@@ -11,7 +10,7 @@ describe('Regression - registerGrowattPlants', () => {
   const t = jest.fn((key) => `t:${key}`);
 
   beforeEach(() => {
-    // Arrange (shared): fresh mocks so call history never leaks between tests
+    // fresh mocks per test
     createAsset = jest.fn();
     sleepFn = jest.fn().mockResolvedValue(undefined);
     onProgress = jest.fn();
@@ -57,7 +56,7 @@ describe('Regression - registerGrowattPlants', () => {
       createAsset
         .mockRejectedValueOnce(buildHttpError(400, { detail: 'Plant already registered' }))
         .mockResolvedValueOnce({ id: 'asset-P2' });
-      // Act + Assert: the promise resolves (never rejects) even when a plant fails
+      // Act + Assert: one failed plant must not reject the whole batch
       await expect(run(['P1', 'P2'])).resolves.toEqual({
         created: [{ id: 'asset-P2' }],
         failed: [{ plantId: 'P1', message: 'Plant already registered' }],
@@ -67,7 +66,7 @@ describe('Regression - registerGrowattPlants', () => {
   });
 
   describe('hasPendingLocationOrCapacity', () => {
-    // Decision table: pending when (lat = 0 AND lon = 0) OR capacity = 0
+    // pending = (lat 0 AND lon 0) OR capacity 0
     test.each([
       [0, 0, 5, true],
       [0, -89.6, 5, false],

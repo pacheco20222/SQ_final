@@ -1,13 +1,11 @@
-// Smoke - registerGrowattPlants: registering a Growatt fleet must create every plant.
-// createAsset (the HTTP call) is injected as a jest.fn() so the test is fast, isolated and deterministic.
+// createAsset is injected as a mock, so no real HTTP call.
 const { registerGrowattPlants, hasPendingLocationOrCapacity } = require('../../src/registerGrowattPlants');
 
 describe('Smoke - registerGrowattPlants', () => {
   let createAsset;
-  const t = (key) => key; // translator stub: returns the i18n key itself
+  const t = (key) => key; // fake translator
 
   beforeEach(() => {
-    // Arrange (shared): fresh mock per test, so call counts never leak between tests
     createAsset = jest.fn((payload) => Promise.resolve({ id: payload.growatt_plant_id }));
   });
 

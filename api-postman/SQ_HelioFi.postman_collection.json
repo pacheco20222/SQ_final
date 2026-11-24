@@ -20,7 +20,7 @@
       "script": {
         "type": "text/javascript",
         "exec": [
-          "// Collection-level checks, run after every request (no copy-paste in each request).",
+          "// runs after every request",
           "pm.test('Common [POISED-Output] response time below 800 ms', () => {",
           "    pm.expect(pm.response.responseTime).to.be.below(800);",
           "});",
@@ -184,7 +184,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "// Dynamic data: uuid + lodash keep every run independent",
+                  "// unique serial and name per run",
                   "const uuid = require('uuid');",
                   "pm.variables.set('assetSerial', 'QA-' + uuid.v4().slice(0, 8));",
                   "pm.variables.set('assetName', 'Plant ' + _.random(1000, 9999));"
@@ -514,7 +514,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "// Dynamic data: uuid + lodash keep every run independent",
+                      "// unique serial and name per run",
                       "const uuid = require('uuid');",
                       "pm.variables.set('assetSerial', 'QA-' + uuid.v4().slice(0, 8));",
                       "pm.variables.set('assetName', 'Plant ' + _.random(1000, 9999));"
@@ -528,7 +528,7 @@
                     "exec": [
                       "pm.test('Setup: chain asset created (POST)', () => {",
                       "      pm.response.to.have.status(201);",
-                      "      // The create response has no id, so the chain looks it up by its unique serial next.",
+                      "      // create doesn't return the id, so the next request finds it by serial",
                       "      pm.environment.set('newAssetSerial', pm.variables.get('assetSerial'));",
                       "  });"
                     ]
@@ -615,11 +615,11 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "// Dynamic data: uuid + lodash keep every run independent",
+                      "// unique serial and name per run",
                       "const uuid = require('uuid');",
                       "pm.variables.set('assetSerial', 'QA-' + uuid.v4().slice(0, 8));",
                       "pm.variables.set('assetName', 'Plant ' + _.random(1000, 9999));",
-                      "pm.variables.set('assetName', 'x'.repeat(253)); // \"QA \" + 253 = 256 chars (max+1)"
+                      "pm.variables.set('assetName', 'x'.repeat(253)); // \"QA \" + 253 = 256 chars"
                     ]
                   }
                 },
@@ -720,7 +720,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "// Dynamic data: uuid + lodash keep every run independent",
+                      "// unique serial and name per run",
                       "const uuid = require('uuid');",
                       "pm.variables.set('assetSerial', 'QA-' + uuid.v4().slice(0, 8));",
                       "pm.variables.set('assetName', 'Plant ' + _.random(1000, 9999));"
@@ -782,7 +782,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "// Contract test: decimals travel as strings, status is a closed enum.",
+                      "// contract: decimals come as strings, status is an enum",
                       "  const schema = {",
                       "    type: 'object',",
                       "    required: ['id', 'name', 'inverter_serial', 'status', 'installed_capacity_kw', 'latitude', 'longitude'],",
@@ -1001,7 +1001,7 @@
                     "type": "text/javascript",
                     "exec": [
                       "pm.test(\"API-RG-10 [POISED-Security][Negative] installer cannot read another installer's asset\", () => {",
-                      "      // 404, not 403: the API does not even reveal that the asset exists",
+                      "      // 404 instead of 403 so it doesn't reveal the asset exists",
                       "      pm.response.to.have.status(404);",
                       "  });"
                     ]
@@ -1217,7 +1217,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "// Dynamic data: uuid + lodash keep every run independent",
+                      "// unique serial and name per run",
                       "const uuid = require('uuid');",
                       "pm.variables.set('assetSerial', 'QA-' + uuid.v4().slice(0, 8));",
                       "pm.variables.set('assetName', 'Plant ' + _.random(1000, 9999));"
@@ -1279,7 +1279,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "// Dynamic data: uuid + lodash keep every run independent",
+                      "// unique serial and name per run",
                       "const uuid = require('uuid');",
                       "pm.variables.set('assetSerial', 'QA-' + uuid.v4().slice(0, 8));",
                       "pm.variables.set('assetName', 'Plant ' + _.random(1000, 9999));"
@@ -1535,7 +1535,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "// Build the body from the current CSV row (newman -d data/asset_boundaries.csv).",
+                  "// body comes from the current CSV row",
                   "  const uuid = require('uuid');",
                   "  const row = pm.iterationData.toObject();",
                   "  const body = {",
