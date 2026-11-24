@@ -41,7 +41,7 @@ Delegate to the `sq-auditor` agent. Present its scorecard.
 
 ## Summary format after each step (short, then stop)
 1. Table: suite | passed / total | time (and coverage % for Jest).
-2. What this level proves: the techniques used (EP, BVA, decision table, state transition, POISED) and the risks covered (R1–R5, see `docs/Test_Plans.xlsx` → Traceability).
+2. What this level proves: the techniques used (EP, BVA, decision table, state transition, POISED) and the risks covered (R-01..R-05, see `docs/Test_Plans.xlsx` → Traceability).
 3. One test worth explaining: its ID, what it checks, and why that boundary or rule.
 4. Smoke vs regression in one sentence: smoke is the gate, regression is the full re-run.
 5. End with: "Ready for the next level when you are."

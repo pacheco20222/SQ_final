@@ -5,7 +5,7 @@
 | --- | --- |
 | Project | Pyramid-Driven Quality: Test Strategy, Automation & Exploration of HelioFi OS |
 | Course | Software Quality — Ordinary Project, period 202660, Group 1 (Tue/Thu) |
-| Team | `<Partner A name>`, `<Partner B name>` |
+| Team | Team 14: Jose Ricardo Pacheco Chanico (Partner A), Patrick Rafael Ortiz Meron (Partner B) |
 | Date | `<delivery date>` |
 
 ## SUT: HelioFi OS
@@ -52,12 +52,12 @@ Export to PNG with mermaid.live (or draw.io) for the document.
 ## Scope
 | In scope | Why |
 | --- | --- |
-| CFE bill period parser (`parsePeriods`) | Wrong kWh → wrong sizing and quote (R3) |
-| Public proposal form validation | Client-facing input (R4) |
-| Growatt batch registration with 429 retry | Plants silently lost (R5) |
-| Auth (JWT login, token checks) | Security gate for every call (R2) |
-| Assets API: CRUD + role rules | Tenant isolation (R1), input validation (R4) |
-| UI login, assets, proposal flows | `<Partner B fills>` |
+| CFE bill period parser (`parsePeriods`) | Wrong kWh → wrong sizing and quote (R-02) |
+| Public proposal form validation | Client-facing input (R-03) |
+| Growatt batch registration with 429 retry | Plants silently lost (R-04) |
+| Auth (JWT login, token checks) | Security gate for every call (R-01) |
+| Assets API: CRUD + role rules | Tenant isolation (R-05), input validation (R-03) |
+| UI login, route guards, CRM Clients CRUD | Main installer journeys (R-01, R-03, R-04) |
 
 | Out of scope | Why |
 | --- | --- |

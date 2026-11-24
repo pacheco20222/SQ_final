@@ -5,7 +5,7 @@
 | Severity / Priority | Major / Medium |
 | Found by | API test API-RG-01 rows 5 and 7 (data-driven) (Newman), 2026-11-23 |
 | Endpoint | `POST /api/v1/assets/` as `qa.installer` |
-| Risk | R4 invalid input accepted |
+| Risk | R-03 invalid input accepted |
 | Former ID | BUG-02 (renumbered at merge; Partner B owns BUG-01..03). Newman output in `evidence/api/*_before_fix.txt` still shows the old ID |
 | Status | Fixed on `ordinario-pacheco` (backend `f32670a`), verified by retest |
 

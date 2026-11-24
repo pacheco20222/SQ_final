@@ -63,6 +63,6 @@ Write `docs/drafts/status_report.md`, at most ~60 lines:
 1. **Results table:** level | suite | passed/total | time | coverage.
 2. **Rubric checklist:** criterion | status | proof (file path).
 3. **Points at risk:** the ❌ and ⚠️ items, most valuable first, each with a one-line fix.
-4. **Risk coverage:** R1–R5 → passing case IDs.
+4. **Risk coverage:** R-01..R-05 (Traceability sheet) → passing case IDs.
 
 Return the same summary in your final message, short enough to read aloud in 1 minute.
