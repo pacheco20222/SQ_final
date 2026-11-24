@@ -1,0 +1,1599 @@
+{
+  "info": {
+    "name": "SQ_HelioFi",
+    "description": "Software Quality project - HelioFi REST API (local). Smoke gate, POISED regression, data-driven boundaries.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Collection-level checks, run after every request (no copy-paste in each request).",
+          "pm.test('Common [POISED-Output] response time below 800 ms', () => {",
+          "    pm.expect(pm.response.responseTime).to.be.below(800);",
+          "});",
+          "if (pm.response.code !== 204) {",
+          "    pm.test('Common [POISED-Output] Content-Type is JSON', () => {",
+          "        pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+          "    });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "resource",
+      "value": "assets"
+    },
+    {
+      "key": "page",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Smoke",
+      "description": "Gate: critical workflows. If any smoke test fails, regression does not run.",
+      "item": [
+        {
+          "name": "API-SM-01 Login installer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('API-SM-01 [EP][Positive] installer logs in and receives an access token', () => {",
+                  "      pm.response.to.have.status(200);",
+                  "      const json = pm.response.json();",
+                  "      pm.expect(json.access).to.be.a('string').and.not.empty;",
+                  "      pm.expect(json.user.role).to.eql('INSTALLER');",
+                  "      pm.environment.set('authToken', json.access);",
+                  "  });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login",
+                ""
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "API-SM-02 List own assets",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('API-SM-02 [EP][Positive] installer lists own assets', () => {",
+                  "      pm.response.to.have.status(200);",
+                  "      const results = pm.response.json().results;",
+                  "      pm.expect(results).to.be.an('array');",
+                  "      const qaAsset = results.find((asset) => asset.inverter_serial === 'QA-001');",
+                  "      pm.expect(qaAsset, 'seeded QA-001 present').to.exist;",
+                  "      pm.environment.set('qaAssetId', qaAsset.id);",
+                  "  });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{resource}}/?page={{page}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{resource}}",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "{{page}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "API-SM-03 Read asset detail",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('API-SM-03 [EP][Positive] installer reads asset detail', () => {",
+                  "      pm.response.to.have.status(200);",
+                  "      const json = pm.response.json();",
+                  "      pm.expect(json.id).to.eql(pm.environment.get('qaAssetId'));",
+                  "      pm.expect(json.inverter_serial).to.eql('QA-001');",
+                  "      pm.expect(json.status).to.eql('ACTIVE');",
+                  "  });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{resource}}/{{qaAssetId}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{resource}}",
+                "{{qaAssetId}}",
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "name": "API-SM-04 Register simulated asset",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Dynamic data: uuid + lodash keep every run independent",
+                  "const uuid = require('uuid');",
+                  "pm.variables.set('assetSerial', 'QA-' + uuid.v4().slice(0, 8));",
+                  "pm.variables.set('assetName', 'Plant ' + _.random(1000, 9999));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('API-SM-04 [EP][Positive] installer registers a simulated asset', () => {",
+                  "      pm.response.to.have.status(201);",
+                  "      const json = pm.response.json();",
+                  "      pm.expect(json.inverter_serial).to.eql(pm.variables.get('assetSerial'));",
+                  "      pm.expect(json.name).to.include('QA Plant');",
+                  "      pm.expect(json.owner).to.exist;",
+                  "      pm.expect(json.status).to.eql('ACTIVE');",
+                  "  });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{resource}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{resource}}",
+                ""
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"QA {{assetName}}\",\n  \"inverter_brand\": \"SOLIS\",\n  \"inverter_serial\": \"{{assetSerial}}\",\n  \"installed_capacity_kw\": 5,\n  \"latitude\": 20.97,\n  \"longitude\": -89.59,\n  \"status\": \"ACTIVE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "API-SM-05 Readings for owned asset",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('API-SM-05 [EP][Positive] readings are returned for an owned asset', () => {",
+                  "      pm.response.to.have.status(200);",
+                  "      const results = pm.response.json().results;",
+                  "      pm.expect(results).to.be.an('array');",
+                  "      results.forEach((reading) => pm.expect(reading.asset).to.eql(pm.environment.get('qaAssetId')));",
+                  "  });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/monitoring/readings/?asset_id={{qaAssetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "monitoring",
+                "readings",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "asset_id",
+                  "value": "{{qaAssetId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "API-SM-06 No token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('API-SM-06 [POISED-Security][Negative] request without token is rejected', () => {",
+                  "      pm.response.to.have.status(401);",
+                  "      pm.expect(pm.response.json().detail).to.be.a('string');",
+                  "  });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{resource}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{resource}}",
+                ""
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Regression",
+      "description": "POISED areas. Runs on its own after Smoke passes.",
+      "item": [
+        {
+          "name": "00-Setup",
+          "description": "Logs in one user per role and prepares ids so Regression can run on its own (newman --folder Regression).",
+          "item": [
+            {
+              "name": "Setup - login installer",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Setup: login returns an access token', () => {",
+                      "    pm.response.to.have.status(200);",
+                      "    pm.environment.set('authToken', pm.response.json().access);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/auth/login/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login",
+                    ""
+                  ]
+                },
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Setup - login client",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Setup: login returns an access token', () => {",
+                      "    pm.response.to.have.status(200);",
+                      "    pm.environment.set('clientToken', pm.response.json().access);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/auth/login/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login",
+                    ""
+                  ]
+                },
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{clientEmail}}\",\n  \"password\": \"{{clientPassword}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Setup - login installer2",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Setup: login returns an access token', () => {",
+                      "    pm.response.to.have.status(200);",
+                      "    pm.environment.set('installer2Token', pm.response.json().access);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/auth/login/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login",
+                    ""
+                  ]
+                },
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{installer2Email}}\",\n  \"password\": \"{{installer2Password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Setup - find QA asset",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Setup: seeded QA-001 found', () => {",
+                      "      const asset = pm.response.json().results.find((a) => a.inverter_serial === 'QA-001');",
+                      "      pm.expect(asset).to.exist;",
+                      "      pm.environment.set('qaAssetId', asset.id);",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/?search=QA-001",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "QA-001"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Setup - create asset for data chain",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// Dynamic data: uuid + lodash keep every run independent",
+                      "const uuid = require('uuid');",
+                      "pm.variables.set('assetSerial', 'QA-' + uuid.v4().slice(0, 8));",
+                      "pm.variables.set('assetName', 'Plant ' + _.random(1000, 9999));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Setup: chain asset created (POST)', () => {",
+                      "      pm.response.to.have.status(201);",
+                      "      // The create response has no id, so the chain looks it up by its unique serial next.",
+                      "      pm.environment.set('newAssetSerial', pm.variables.get('assetSerial'));",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"QA {{assetName}}\",\n  \"inverter_brand\": \"SOLIS\",\n  \"inverter_serial\": \"{{assetSerial}}\",\n  \"installed_capacity_kw\": 5,\n  \"latitude\": 20.97,\n  \"longitude\": -89.59,\n  \"status\": \"ACTIVE\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Setup - read chain asset id",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Setup: chain asset readable (GET) and id saved', () => {",
+                      "      const [asset] = pm.response.json().results;",
+                      "      pm.expect(asset.inverter_serial).to.eql(pm.environment.get('newAssetSerial'));",
+                      "      pm.environment.set('newAssetId', asset.id);",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/?search={{newAssetSerial}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "{{newAssetSerial}}"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "P-Parameters",
+          "item": [
+            {
+              "name": "API-RG-02 Name 256 chars",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// Dynamic data: uuid + lodash keep every run independent",
+                      "const uuid = require('uuid');",
+                      "pm.variables.set('assetSerial', 'QA-' + uuid.v4().slice(0, 8));",
+                      "pm.variables.set('assetName', 'Plant ' + _.random(1000, 9999));",
+                      "pm.variables.set('assetName', 'x'.repeat(253)); // \"QA \" + 253 = 256 chars (max+1)"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('API-RG-02 [BVA][Negative] name longer than 255 chars is rejected', () => {",
+                      "      pm.response.to.have.status(400);",
+                      "      pm.expect(pm.response.json().name[0]).to.include('no more than 255 characters');",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"QA {{assetName}}\",\n  \"inverter_brand\": \"SOLIS\",\n  \"inverter_serial\": \"{{assetSerial}}\",\n  \"installed_capacity_kw\": 5,\n  \"latitude\": 20.97,\n  \"longitude\": -89.59,\n  \"status\": \"ACTIVE\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "API-RG-03 Empty body",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('API-RG-03 [EP][Negative] empty body lists the required fields', () => {",
+                      "      pm.response.to.have.status(400);",
+                      "      const json = pm.response.json();",
+                      "      pm.expect(json.inverter_brand).to.include('This field is required.');",
+                      "      pm.expect(json.inverter_serial).to.include('This field is required.');",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "API-RG-04 Negative capacity",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// Dynamic data: uuid + lodash keep every run independent",
+                      "const uuid = require('uuid');",
+                      "pm.variables.set('assetSerial', 'QA-' + uuid.v4().slice(0, 8));",
+                      "pm.variables.set('assetName', 'Plant ' + _.random(1000, 9999));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('API-RG-04 [BVA][Negative] negative capacity is rejected (BUG-01)', () => {",
+                      "      pm.response.to.have.status(400);",
+                      "      pm.expect(pm.response.json()).to.have.property('installed_capacity_kw');",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"QA {{assetName}}\",\n  \"inverter_brand\": \"SOLIS\",\n  \"inverter_serial\": \"{{assetSerial}}\",\n  \"installed_capacity_kw\": -1,\n  \"latitude\": 20.97,\n  \"longitude\": -89.59,\n  \"status\": \"ACTIVE\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "O-Output",
+          "item": [
+            {
+              "name": "API-RG-05 Asset JSON schema",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// Contract test: decimals travel as strings, status is a closed enum.",
+                      "  const schema = {",
+                      "    type: 'object',",
+                      "    required: ['id', 'name', 'inverter_serial', 'status', 'installed_capacity_kw', 'latitude', 'longitude'],",
+                      "    properties: {",
+                      "        id: { type: 'string', pattern: '^[0-9a-f-]{36}$' },",
+                      "        name: { type: 'string' },",
+                      "        inverter_serial: { type: 'string' },",
+                      "        status: { enum: ['ACTIVE', 'OFFLINE', 'MAINTENANCE'] },",
+                      "        installed_capacity_kw: { type: 'string' },",
+                      "        latitude: { type: 'string' },",
+                      "        longitude: { type: 'string' }",
+                      "    }",
+                      "};",
+                      "  pm.test('API-RG-05 [POISED-Output][Positive] asset detail matches the JSON schema', () => {",
+                      "      pm.response.to.have.status(200);",
+                      "      pm.response.to.have.jsonSchema(schema);",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/{{qaAssetId}}/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    "{{qaAssetId}}",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "API-RG-06 Security headers and time",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('API-RG-06 [POISED-Output][Positive] security headers and response time', () => {",
+                      "      pm.response.to.have.status(200);",
+                      "      pm.expect(pm.response.headers.get('X-Frame-Options')).to.eql('DENY');",
+                      "      pm.expect(pm.response.headers.get('X-Content-Type-Options')).to.eql('nosniff');",
+                      "      pm.expect(pm.response.responseTime).to.be.below(800);",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    ""
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "I-Interoperability",
+          "item": [
+            {
+              "name": "API-RG-07 Client sees installer asset",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('API-RG-07 [POISED-Interoperability][Positive] client sees the asset its installer owns', () => {",
+                      "      pm.response.to.have.status(200);",
+                      "      const json = pm.response.json();",
+                      "      pm.expect(json.owner).to.eql(pm.environment.get('userEmail'));",
+                      "      pm.expect(json.client).to.eql(pm.environment.get('clientEmail'));",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/{{qaAssetId}}/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    "{{qaAssetId}}",
+                    ""
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{clientToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "API-RG-08 Readings ids and dates",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const moment = require('moment');",
+                      "  pm.test('API-RG-08 [POISED-Interoperability][Positive] readings reference the asset id and ISO-8601 timestamps', () => {",
+                      "      pm.response.to.have.status(200);",
+                      "      const results = pm.response.json().results;",
+                      "      pm.expect(results.length).to.be.above(0);",
+                      "      results.forEach((reading) => {",
+                      "          pm.expect(reading.asset).to.eql(pm.environment.get('qaAssetId'));",
+                      "          pm.expect(moment(reading.timestamp, moment.ISO_8601, true).isValid()).to.be.true;",
+                      "      });",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/monitoring/readings/?asset_id={{qaAssetId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "monitoring",
+                    "readings",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "asset_id",
+                      "value": "{{qaAssetId}}"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "S-Security",
+          "item": [
+            {
+              "name": "API-RG-09 Invalid token",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('API-RG-09 [POISED-Security][Negative] invalid token is rejected', () => {",
+                      "      pm.response.to.have.status(401);",
+                      "      pm.expect(pm.response.json().code).to.eql('token_not_valid');",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    ""
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "garbage.token.x",
+                      "type": "string"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "API-RG-10 Other installer's asset",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"API-RG-10 [POISED-Security][Negative] installer cannot read another installer's asset\", () => {",
+                      "      // 404, not 403: the API does not even reveal that the asset exists",
+                      "      pm.response.to.have.status(404);",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/{{qaAssetId}}/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    "{{qaAssetId}}",
+                    ""
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{installer2Token}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "API-RG-11 Client edits asset",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('API-RG-11 [POISED-Security][Negative] client cannot edit an asset', () => {",
+                      "      pm.response.to.have.status(403);",
+                      "      pm.expect(pm.response.json().detail).to.include('permission');",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/{{qaAssetId}}/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    "{{qaAssetId}}",
+                    ""
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{clientToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"x\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "API-RG-12 SQL injection search",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('API-RG-12 [Error Guessing][Negative] SQL-injection search returns nothing', () => {",
+                      "      pm.response.to.have.status(200);",
+                      "      pm.expect(pm.response.json().count).to.eql(0);",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/?search=' OR 1=1--",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "' OR 1=1--"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "E-Errors",
+          "item": [
+            {
+              "name": "API-RG-13 Unknown asset id",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('API-RG-13 [POISED-Errors][Negative] unknown asset id returns 404', () => {",
+                      "      pm.response.to.have.status(404);",
+                      "      pm.expect(pm.response.json().detail).to.be.a('string');",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/00000000-0000-0000-0000-000000000000/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    "00000000-0000-0000-0000-000000000000",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "API-RG-14 PUT on collection",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('API-RG-14 [POISED-Errors][Negative] wrong method on the collection returns 405', () => {",
+                      "      pm.response.to.have.status(405);",
+                      "      pm.expect(pm.response.json().detail).to.eql('Method \"PUT\" not allowed.');",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "API-RG-15 Invalid status enum",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// Dynamic data: uuid + lodash keep every run independent",
+                      "const uuid = require('uuid');",
+                      "pm.variables.set('assetSerial', 'QA-' + uuid.v4().slice(0, 8));",
+                      "pm.variables.set('assetName', 'Plant ' + _.random(1000, 9999));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('API-RG-15 [EP][Negative] invalid status enum is rejected', () => {",
+                      "      pm.response.to.have.status(400);",
+                      "      pm.expect(pm.response.json().status[0]).to.include('not a valid choice');",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"QA {{assetName}}\",\n  \"inverter_brand\": \"SOLIS\",\n  \"inverter_serial\": \"{{assetSerial}}\",\n  \"installed_capacity_kw\": 5,\n  \"latitude\": 20.97,\n  \"longitude\": -89.59,\n  \"status\": \"ONLINE\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "D-Data",
+          "item": [
+            {
+              "name": "API-RG-16 Duplicate serial",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// Dynamic data: uuid + lodash keep every run independent",
+                      "const uuid = require('uuid');",
+                      "pm.variables.set('assetSerial', 'QA-' + uuid.v4().slice(0, 8));",
+                      "pm.variables.set('assetName', 'Plant ' + _.random(1000, 9999));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('API-RG-16 [POISED-Data][Negative] duplicate inverter serial is rejected (BUG-03)', () => {",
+                      "      pm.response.to.have.status(400);",
+                      "      pm.expect(pm.response.json()).to.have.property('inverter_serial');",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"QA {{assetName}}\",\n  \"inverter_brand\": \"SOLIS\",\n  \"inverter_serial\": \"QA-001\",\n  \"installed_capacity_kw\": 5,\n  \"latitude\": 20.97,\n  \"longitude\": -89.59,\n  \"status\": \"ACTIVE\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "API-RG-17a PATCH chain asset",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('API-RG-17 [POISED-Data][Positive] PATCH is accepted', () => {",
+                      "      pm.response.to.have.status(200);",
+                      "      pm.expect(pm.response.json().name).to.eql('QA renamed');",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/{{newAssetId}}/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    "{{newAssetId}}",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"QA renamed\",\n  \"status\": \"MAINTENANCE\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "API-RG-17b GET confirms PATCH",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('API-RG-17 [POISED-Data][Positive] PATCH change persists', () => {",
+                      "      pm.response.to.have.status(200);",
+                      "      const json = pm.response.json();",
+                      "      pm.expect(json.name).to.eql('QA renamed');",
+                      "      pm.expect(json.status).to.eql('MAINTENANCE');",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/{{newAssetId}}/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    "{{newAssetId}}",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "API-RG-18a DELETE chain asset",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('API-RG-18 [POISED-Data][Positive] DELETE returns 204 No Content', () => {",
+                      "      pm.response.to.have.status(204);",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/{{newAssetId}}/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    "{{newAssetId}}",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "API-RG-18b GET after DELETE",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('API-RG-18 [POISED-Data][Positive] deleted asset is gone (404)', () => {",
+                      "      pm.response.to.have.status(404);",
+                      "  });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{resource}}/{{newAssetId}}/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{resource}}",
+                    "{{newAssetId}}",
+                    ""
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DataDriven",
+      "description": "Run with: newman ... --folder DataDriven -d data/asset_boundaries.csv",
+      "item": [
+        {
+          "name": "Setup - login installer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Setup: login returns an access token', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.environment.set('authToken', pm.response.json().access);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login",
+                ""
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "API-RG-01 Create asset from CSV row",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Build the body from the current CSV row (newman -d data/asset_boundaries.csv).",
+                  "  const uuid = require('uuid');",
+                  "  const row = pm.iterationData.toObject();",
+                  "  const body = {",
+                  "      name: 'QA DD ' + row.caseLabel,",
+                  "      inverter_brand: row.inverter_brand,",
+                  "      installed_capacity_kw: Number(row.installed_capacity_kw),",
+                  "      latitude: Number(row.latitude),",
+                  "      longitude: Number(row.longitude),",
+                  "      status: row.status",
+                  "  };",
+                  "  if (row.inverter_serial !== 'MISSING') body.inverter_serial = 'QA-DD-' + uuid.v4().slice(0, 8);",
+                  "  pm.variables.set('ddBody', JSON.stringify(body));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = Number(pm.iterationData.get('expectedStatus'));",
+                  "  pm.test('API-RG-01 [BVA][Edge] ' + pm.iterationData.get('caseLabel') + ' -> ' + expected, () => {",
+                  "      pm.response.to.have.status(expected);",
+                  "  });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{resource}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{resource}}",
+                ""
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{{ddBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+caseLabel,inverter_brand,inverter_serial,installed_capacity_kw,latitude,longitude,status,expectedStatus
+valid nominal,SOLIS,AUTO,5,20.97,-89.59,ACTIVE,201
+capacity 0 (min placeholder),SOLIS,AUTO,0,20.97,-89.59,ACTIVE,201
+capacity -0.01 (min-1),SOLIS,AUTO,-0.01,20.97,-89.59,ACTIVE,400
+latitude 90 (max),SOLIS,AUTO,5,90,-89.59,ACTIVE,201
+latitude 90.01 (max+1),SOLIS,AUTO,5,90.01,-89.59,ACTIVE,400
+latitude -90 (min),SOLIS,AUTO,5,-90,-89.59,ACTIVE,201
+latitude -90.01 (min-1),SOLIS,AUTO,5,-90.01,-89.59,ACTIVE,400
+missing serial,SOLIS,MISSING,5,20.97,-89.59,ACTIVE,400
+unknown brand TESLA,TESLA,AUTO,5,20.97,-89.59,ACTIVE,400
+status ONLINE (not in enum),SOLIS,AUTO,5,20.97,-89.59,ONLINE,400

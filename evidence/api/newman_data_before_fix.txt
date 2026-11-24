@@ -1,0 +1,183 @@
+(node:57379) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+SQ_HelioFi
+
+Iteration 1/10
+
+❏ DataDriven
+↳ Setup - login installer
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 168ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  ✓  Setup: login returns an access token
+
+↳ API-RG-01 Create asset from CSV row
+  POST http://localhost:8000/api/v1/assets/ [201 Created, 634B, 52ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  ✓  API-RG-01 [BVA][Edge] valid nominal -> 201
+
+Iteration 2/10
+
+↳ Setup - login installer
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 151ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  ✓  Setup: login returns an access token
+
+↳ API-RG-01 Create asset from CSV row
+  POST http://localhost:8000/api/v1/assets/ [201 Created, 649B, 51ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  ✓  API-RG-01 [BVA][Edge] capacity 0 (min placeholder) -> 201
+
+Iteration 3/10
+
+↳ Setup - login installer
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 151ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  ✓  Setup: login returns an access token
+
+↳ API-RG-01 Create asset from CSV row
+  POST http://localhost:8000/api/v1/assets/ [201 Created, 644B, 50ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  1. API-RG-01 [BVA][Edge] capacity -0.01 (min-1) -> 400
+
+Iteration 4/10
+
+↳ Setup - login installer
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 150ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  ✓  Setup: login returns an access token
+
+↳ API-RG-01 Create asset from CSV row
+  POST http://localhost:8000/api/v1/assets/ [201 Created, 638B, 55ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  ✓  API-RG-01 [BVA][Edge] latitude 90 (max) -> 201
+
+Iteration 5/10
+
+↳ Setup - login installer
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 155ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  ✓  Setup: login returns an access token
+
+↳ API-RG-01 Create asset from CSV row
+  POST http://localhost:8000/api/v1/assets/ [201 Created, 643B, 95ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  2. API-RG-01 [BVA][Edge] latitude 90.01 (max+1) -> 400
+
+Iteration 6/10
+
+↳ Setup - login installer
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 173ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  ✓  Setup: login returns an access token
+
+↳ API-RG-01 Create asset from CSV row
+  POST http://localhost:8000/api/v1/assets/ [201 Created, 640B, 48ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  ✓  API-RG-01 [BVA][Edge] latitude -90 (min) -> 201
+
+Iteration 7/10
+
+↳ Setup - login installer
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 156ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  ✓  Setup: login returns an access token
+
+↳ API-RG-01 Create asset from CSV row
+  POST http://localhost:8000/api/v1/assets/ [201 Created, 645B, 48ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  3. API-RG-01 [BVA][Edge] latitude -90.01 (min-1) -> 400
+
+Iteration 8/10
+
+↳ Setup - login installer
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 162ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  ✓  Setup: login returns an access token
+
+↳ API-RG-01 Create asset from CSV row
+  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 386B, 45ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  ✓  API-RG-01 [BVA][Edge] missing serial -> 400
+
+Iteration 9/10
+
+↳ Setup - login installer
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 154ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  ✓  Setup: login returns an access token
+
+↳ API-RG-01 Create asset from CSV row
+  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 394B, 45ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  ✓  API-RG-01 [BVA][Edge] unknown brand TESLA -> 400
+
+Iteration 10/10
+
+↳ Setup - login installer
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 157ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  ✓  Setup: login returns an access token
+
+↳ API-RG-01 Create asset from CSV row
+  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 387B, 46ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  ✓  API-RG-01 [BVA][Edge] status ONLINE (not in enum) -> 400
+
+┌─────────────────────────┬────────────────────┬───────────────────┐
+│                         │           executed │            failed │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              iterations │                 10 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│                requests │                 20 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│            test-scripts │                 40 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│      prerequest-scripts │                 10 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              assertions │                 60 │                 3 │
+├─────────────────────────┴────────────────────┴───────────────────┤
+│ total run duration: 2.5s                                         │
+├──────────────────────────────────────────────────────────────────┤
+│ total data received: 6.98kB (approx)                             │
+├──────────────────────────────────────────────────────────────────┤
+│ average response time: 105ms [min: 45ms, max: 173ms, s.d.: 53ms] │
+└──────────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                                    [39m
+[90m    [39m[90m                [39m[90m                                                           [39m
+ 1.  AssertionError  API-RG-01 [BVA][Edge] capacity -0.01 (min-1) -> 400       
+     iteration: 3    expected response to have status code 400 but got 201     
+                     at assertion:0 in test-script                             
+                     inside "DataDriven / API-RG-01 Create asset from CSV row" 
+[90m    [39m[90m                [39m[90m                                                           [39m
+ 2.  AssertionError  API-RG-01 [BVA][Edge] latitude 90.01 (max+1) -> 400       
+     iteration: 5    expected response to have status code 400 but got 201     
+                     at assertion:0 in test-script                             
+                     inside "DataDriven / API-RG-01 Create asset from CSV row" 
+[90m    [39m[90m                [39m[90m                                                           [39m
+ 3.  AssertionError  API-RG-01 [BVA][Edge] latitude -90.01 (min-1) -> 400      
+     iteration: 7    expected response to have status code 400 but got 201     
+                     at assertion:0 in test-script                             
+                     inside "DataDriven / API-RG-01 Create asset from CSV row" 
