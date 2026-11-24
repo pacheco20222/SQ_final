@@ -17,7 +17,7 @@
 | **Document / slides** | Claude Code & Gemini | Drafted section outlines, grammar/style review, and formatted the 10-slide ≥ 20 pt Beamer/PDF deck layout. | **35%** | Both partners rewrote `Project_Document.pdf` prose in their own words, verified every number/screenshot against real execution outputs, and rehearsed the 10-minute presentation and Q&A. |
 | **Overall estimated AI use (max 40%)** | Claude Code & Gemini | Weighted by the rubric's own point values: the oral presentation (30%) and the final document prose are done by the team; AI assisted most with the coding of the automated levels. | **40%** *(≤ 40% limit)* | Every suite re-run end to end by the team; both partners walked through each other's code so each can explain every file. |
 
-**How 40% was estimated:** each row's % weighted by its rubric points (strategy+plans 20, Jest 10, Postman 10, Cypress 10, exploratory 10, evidence 5, delivery 5, oral presentation 30 at ~20% because of the AI demo tooling) gives ~34%; we declare 40% as a conservative upper bound.
+**How 40% was estimated:** each row's % weighted by its rubric points (strategy+plans 20, Jest 10, Postman 10, Cypress 10, exploratory 10, evidence 5, delivery 5, oral presentation 30 at ~20% because of the AI demo tooling) gives ~33%; we declare 40% as a conservative upper bound.
 
 ---
 
