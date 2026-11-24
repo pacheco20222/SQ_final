@@ -25,7 +25,7 @@
 | Level | Functional | Non-functional | Related to changes |
 | --- | --- | --- | --- |
 | Unit | Business rules, boundaries | — | Smoke + regression; confirmation not needed (no unit defects found) |
-| API | Status, body, role rules | Response time < 800 ms; security headers; JSON contract | Smoke gate → regression; confirmation retest of BUG-01..03 |
+| API | Status, body, role rules | Response time < 800 ms; security headers; JSON contract | Smoke gate → regression; confirmation retest of BUG-04..06 |
 | UI | User flows | `<B: responsive>` | Smoke + regression |
 | Exploratory | Charters | Usability, accessibility, DevTools network/console | Findings → new regression cases |
 
@@ -75,7 +75,7 @@ Counted from the Babel AST: if, ?:, loops, catch, && / ||, optional calls.
 | R3 | Bill periods parsed wrong → wrong sizing/quote | Medium | High | Unit | UT-SM-01..03, UT-RG-01..09 |
 | R4 | Invalid input accepted | High | Medium | Unit, API | UT-SM-04, UT-RG-10..16, API-RG-01..04, 15, 16 |
 | R5 | Growatt 429 loses plants in batch registration | Medium | Medium | Unit | UT-SM-05/06, UT-RG-17..20 |
-R4 was confirmed by testing: BUG-01..03 (found by API tests, fixed, retested).
+R4 was confirmed by testing: BUG-04..06 (found by API tests, fixed, retested).
 
 ## 6. Tools and environments
 | Tool | Version | Use |

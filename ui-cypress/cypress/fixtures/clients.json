@@ -1,0 +1,24 @@
+{
+  "invalidEmailClient": {
+    "name": "Cliente Formato Inválido QA",
+    "email": "cliente@empresa",
+    "phone": "+529991234567",
+    "notes": "EP negative partition: domain missing top-level domain"
+  },
+  "specialCharsClient": {
+    "name": "María José Ñúñez — Cotización #1 (Mérida)",
+    "email": "",
+    "phone": "+52 (999) 456-7890",
+    "notes": "Tarifa 1F · Consumo > 1,200 kWh/bimestre & orientación sur 18°"
+  },
+  "invitedLockedClient": {
+    "id": "11111111-2222-4333-8444-555555555555",
+    "name": "Cliente Acceso Invitado QA",
+    "email": "invitado.bloqueado@example.com",
+    "phone": "+529998887766",
+    "notes": "Exploratory CH-03 / BUG-01 regression fixture",
+    "created_at": "2026-11-23T20:00:00Z",
+    "access_status": "invited",
+    "access_invited_at": "2026-11-23T20:00:00Z"
+  }
+}

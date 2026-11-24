@@ -1,4 +1,4 @@
-(node:64622) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(node:45249) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
 (Use `node --trace-deprecation ...` to show where the warning was created)
 newman
 
@@ -8,13 +8,13 @@ Iteration 1/10
 
 ❏ DataDriven
 ↳ Setup - login installer
-  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 150ms]
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 147ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  Setup: login returns an access token
 
 ↳ API-RG-01 Create asset from CSV row
-  POST http://localhost:8000/api/v1/assets/ [201 Created, 634B, 48ms]
+  POST http://localhost:8000/api/v1/assets/ [201 Created, 634B, 47ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-01 [BVA][Edge] valid nominal -> 201
@@ -36,13 +36,13 @@ Iteration 2/10
 Iteration 3/10
 
 ↳ Setup - login installer
-  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 171ms]
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 146ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  Setup: login returns an access token
 
 ↳ API-RG-01 Create asset from CSV row
-  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 417B, 49ms]
+  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 417B, 46ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-01 [BVA][Edge] capacity -0.01 (min-1) -> 400
@@ -50,32 +50,18 @@ Iteration 3/10
 Iteration 4/10
 
 ↳ Setup - login installer
-  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 154ms]
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 145ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  Setup: login returns an access token
 
 ↳ API-RG-01 Create asset from CSV row
-  POST http://localhost:8000/api/v1/assets/ [201 Created, 638B, 51ms]
+  POST http://localhost:8000/api/v1/assets/ [201 Created, 638B, 49ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-01 [BVA][Edge] latitude 90 (max) -> 201
 
 Iteration 5/10
-
-↳ Setup - login installer
-  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 159ms]
-  ✓  Common [POISED-Output] response time below 800 ms
-  ✓  Common [POISED-Output] Content-Type is JSON
-  ✓  Setup: login returns an access token
-
-↳ API-RG-01 Create asset from CSV row
-  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 402B, 47ms]
-  ✓  Common [POISED-Output] response time below 800 ms
-  ✓  Common [POISED-Output] Content-Type is JSON
-  ✓  API-RG-01 [BVA][Edge] latitude 90.01 (max+1) -> 400
-
-Iteration 6/10
 
 ↳ Setup - login installer
   POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 160ms]
@@ -84,7 +70,21 @@ Iteration 6/10
   ✓  Setup: login returns an access token
 
 ↳ API-RG-01 Create asset from CSV row
-  POST http://localhost:8000/api/v1/assets/ [201 Created, 640B, 54ms]
+  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 402B, 49ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  ✓  API-RG-01 [BVA][Edge] latitude 90.01 (max+1) -> 400
+
+Iteration 6/10
+
+↳ Setup - login installer
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 158ms]
+  ✓  Common [POISED-Output] response time below 800 ms
+  ✓  Common [POISED-Output] Content-Type is JSON
+  ✓  Setup: login returns an access token
+
+↳ API-RG-01 Create asset from CSV row
+  POST http://localhost:8000/api/v1/assets/ [201 Created, 640B, 52ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-01 [BVA][Edge] latitude -90 (min) -> 201
@@ -92,13 +92,13 @@ Iteration 6/10
 Iteration 7/10
 
 ↳ Setup - login installer
-  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 162ms]
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 161ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  Setup: login returns an access token
 
 ↳ API-RG-01 Create asset from CSV row
-  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 406B, 46ms]
+  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 406B, 47ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-01 [BVA][Edge] latitude -90.01 (min-1) -> 400
@@ -112,7 +112,7 @@ Iteration 8/10
   ✓  Setup: login returns an access token
 
 ↳ API-RG-01 Create asset from CSV row
-  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 386B, 45ms]
+  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 386B, 47ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-01 [BVA][Edge] missing serial -> 400
@@ -120,13 +120,13 @@ Iteration 8/10
 Iteration 9/10
 
 ↳ Setup - login installer
-  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 146ms]
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 154ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  Setup: login returns an access token
 
 ↳ API-RG-01 Create asset from CSV row
-  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 394B, 45ms]
+  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 394B, 53ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-01 [BVA][Edge] unknown brand TESLA -> 400
@@ -134,13 +134,13 @@ Iteration 9/10
 Iteration 10/10
 
 ↳ Setup - login installer
-  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 155ms]
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 163ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  Setup: login returns an access token
 
 ↳ API-RG-01 Create asset from CSV row
-  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 387B, 48ms]
+  POST http://localhost:8000/api/v1/assets/ [400 Bad Request, 387B, 49ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-RG-01 [BVA][Edge] status ONLINE (not in enum) -> 400
@@ -162,5 +162,5 @@ Iteration 10/10
 ├──────────────────────────────────────────────────────────────────┤
 │ total data received: 6.27kB (approx)                             │
 ├──────────────────────────────────────────────────────────────────┤
-│ average response time: 102ms [min: 45ms, max: 171ms, s.d.: 54ms] │
+│ average response time: 101ms [min: 46ms, max: 163ms, s.d.: 52ms] │
 └──────────────────────────────────────────────────────────────────┘

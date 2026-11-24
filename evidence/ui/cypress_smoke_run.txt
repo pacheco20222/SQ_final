@@ -1,0 +1,62 @@
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.3.0                                                                         │
+  │ Browser:        Electron 150 (headless) (deprecated)                                           │
+  │ Node Version:   v24.17.0 (/Users/pacheco/.nvm/versions/node/v24.17.0/bin/node)                 │
+  │ Specs:          1 found (smoke_critical_journeys.cy.js)                                        │
+  │ Searched:       cypress/e2e/smoke/**/*.cy.js                                                   │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
+
+Switch to Chrome or another installed browser to avoid a breaking change when you upgrade.
+
+Read more about supported browsers: https://on.cypress.io/launching-browsers
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  smoke_critical_journeys.cy.js                                                   (1 of 1)
+
+
+  Smoke - HelioFi Critical UI Journeys
+    ✓ UI-SM-01 [EP][Positive] renders login page and authentication controls (526ms)
+    ✓ UI-SM-02 [Decision Table][Positive] logs in with valid INSTALLER credentials (793ms)
+    ✓ UI-SM-03 [EP][Positive] navigates across main fleet and Commercial Cotizador sections (1492ms)
+    ✓ UI-SM-04 [EP][Positive] loads seeded Clients directory and opens New Client drawer (396ms)
+    ✓ UI-SM-05 [State Transition][Positive] logs out authenticated installer and clears session cookie (799ms)
+
+
+  5 passing (4s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        5                                                                                │
+  │ Passing:      5                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     4 seconds                                                                        │
+  │ Spec Ran:     smoke_critical_journeys.cy.js                                                    │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  smoke_critical_journeys.cy.js            00:04        5        5        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:04        5        5        -        -        -  
+

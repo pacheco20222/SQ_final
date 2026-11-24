@@ -1,0 +1,100 @@
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.3.0                                                                         │
+  │ Browser:        Electron 150 (headless) (deprecated)                                           │
+  │ Node Version:   v24.17.0 (/Users/pacheco/.nvm/versions/node/v24.17.0/bin/node)                 │
+  │ Specs:          2 found (auth_and_guards.cy.js, clients_crud_and_validation.cy.js)             │
+  │ Searched:       cypress/e2e/regression/**/*.cy.js                                              │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
+
+Switch to Chrome or another installed browser to avoid a breaking change when you upgrade.
+
+Read more about supported browsers: https://on.cypress.io/launching-browsers
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  auth_and_guards.cy.js                                                           (1 of 2)
+
+
+  Regression - Authentication Decision Table & Route Guards
+    Data-Driven Login Validation (Synchronous Fixture: users.invalid)
+      ✓ UI-RG-01 [Decision Table][Negative] rejects login for valid email with wrong password (Rule R2) (1115ms)
+      ✓ UI-RG-02 [Decision Table][Negative] rejects login for unregistered email address (Rule R3 anti-enumeration) (726ms)
+      ✓ UI-RG-03 [Decision Table][Negative] rejects login for empty email field with non-empty password (Rule R4a) (529ms)
+      ✓ UI-RG-04 [Decision Table][Negative] rejects login for valid email with empty password field (Rule R4b) (526ms)
+    Route Protection & Session State Transitions
+      ✓ UI-RG-05 [State Transition][Negative] redirects unauthenticated visitor from protected route to /login (134ms)
+      ✓ UI-RG-06 [State Transition][Edge] transitions user back to /login when API and refresh return 401 (1017ms)
+
+
+  6 passing (4s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        6                                                                                │
+  │ Passing:      6                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     4 seconds                                                                        │
+  │ Spec Ran:     auth_and_guards.cy.js                                                            │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  clients_crud_and_validation.cy.js                                               (2 of 2)
+
+
+  Regression - Clients CRM CRUD, Boundaries & Fault Tolerance
+    ✓ UI-RG-07 [EP][Positive] completes Create -> Search -> Edit -> Delete lifecycle for a Client (3897ms)
+    ✓ UI-RG-08 [BVA][Negative] rejects client creation when required name is empty (0 chars, min-1) (1050ms)
+    ✓ UI-RG-09 [BVA][Edge] rejects 256-char client name (max+1) and accepts 255-char name (max) (2723ms)
+    ✓ UI-RG-10 [EP][Negative] rejects domain-less email loaded asynchronously via cy.fixture (1518ms)
+    ✓ UI-RG-11 [Error Guessing][Edge] prompts discard confirmation on Escape and preserves special characters on cancel (1984ms)
+    ✓ UI-RG-12 [Error Guessing][Negative] displays friendly LoadError banner on HTTP 500 and recovers on Retry (1418ms)
+    ✓ UI-RG-13 [State Transition][Edge] renders empty state and locks email for portal-invited client (Exploratory BUG-01) (720ms)
+
+
+  7 passing (13s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        7                                                                                │
+  │ Passing:      7                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     13 seconds                                                                       │
+  │ Spec Ran:     clients_crud_and_validation.cy.js                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  auth_and_guards.cy.js                    00:04        6        6        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  clients_crud_and_validation.cy.js        00:13        7        7        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:17       13       13        -        -        -  
+

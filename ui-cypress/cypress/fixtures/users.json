@@ -1,0 +1,48 @@
+{
+  "valid": [
+    {
+      "id": "UI-SM-02",
+      "role": "INSTALLER",
+      "email": "qa.installer@sqproject.test",
+      "expectedRedirect": "/dashboard/installer"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "UI-RG-01",
+      "case": "valid email with wrong password (Rule R2)",
+      "technique": "Decision Table",
+      "username": "qa.installer@sqproject.test",
+      "password": "WrongPassword99!",
+      "expectsApiCall": true,
+      "error": "Credenciales incorrectas. Intenta de nuevo."
+    },
+    {
+      "id": "UI-RG-02",
+      "case": "unregistered email address (Rule R3 anti-enumeration)",
+      "technique": "Decision Table",
+      "username": "noexiste.qa@heliofi.io",
+      "password": "ValidFormatPass123!",
+      "expectsApiCall": true,
+      "error": "Credenciales incorrectas. Intenta de nuevo."
+    },
+    {
+      "id": "UI-RG-03",
+      "case": "empty email field with non-empty password (Rule R4a)",
+      "technique": "Decision Table",
+      "username": "",
+      "password": "ValidFormatPass123!",
+      "expectsApiCall": false,
+      "error": "Correo y contraseña son requeridos."
+    },
+    {
+      "id": "UI-RG-04",
+      "case": "valid email with empty password field (Rule R4b)",
+      "technique": "Decision Table",
+      "username": "qa.installer@sqproject.test",
+      "password": "",
+      "expectsApiCall": false,
+      "error": "Correo y contraseña son requeridos."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-(node:64527) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(node:45184) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
 (Use `node --trace-deprecation ...` to show where the warning was created)
 newman
 
@@ -6,19 +6,19 @@ SQ_HelioFi
 
 ❏ Smoke
 ↳ API-SM-01 Login installer
-  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 149ms]
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 161ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-SM-01 [EP][Positive] installer logs in and receives an access token
 
 ↳ API-SM-02 List own assets
-  GET http://localhost:8000/api/v1/assets/?page=1 [200 OK, 1.36kB, 49ms]
+  GET http://localhost:8000/api/v1/assets/?page=1 [200 OK, 1.36kB, 50ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-SM-02 [EP][Positive] installer lists own assets
 
 ↳ API-SM-03 Read asset detail
-  GET http://localhost:8000/api/v1/assets/4102b6e8-047d-4594-8ef2-dd0e90061a3e/ [200 OK, 1.32kB, 48ms]
+  GET http://localhost:8000/api/v1/assets/4102b6e8-047d-4594-8ef2-dd0e90061a3e/ [200 OK, 1.32kB, 49ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-SM-03 [EP][Positive] installer reads asset detail
@@ -28,39 +28,39 @@ SQ_HelioFi
   │ `Using "_" is deprecated. Use "require('lodash')" inst
   │ ead.`
   └
-  POST http://localhost:8000/api/v1/assets/ [201 Created, 625B, 49ms]
+  POST http://localhost:8000/api/v1/assets/ [201 Created, 625B, 53ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-SM-04 [EP][Positive] installer registers a simulated asset
 
 ↳ API-SM-05 Readings for owned asset
-  GET http://localhost:8000/api/v1/monitoring/readings/?asset_id=4102b6e8-047d-4594-8ef2-dd0e90061a3e [200 OK, 2.38kB, 10ms]
+  GET http://localhost:8000/api/v1/monitoring/readings/?asset_id=4102b6e8-047d-4594-8ef2-dd0e90061a3e [200 OK, 2.38kB, 37ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-SM-05 [EP][Positive] readings are returned for an owned asset
 
 ↳ API-SM-06 No token
-  GET http://localhost:8000/api/v1/assets/ [401 Unauthorized, 436B, 45ms]
+  GET http://localhost:8000/api/v1/assets/ [401 Unauthorized, 436B, 5ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-SM-06 [POISED-Security][Negative] request without token is rejected
 
-┌─────────────────────────┬───────────────────┬───────────────────┐
-│                         │          executed │            failed │
-├─────────────────────────┼───────────────────┼───────────────────┤
-│              iterations │                 1 │                 0 │
-├─────────────────────────┼───────────────────┼───────────────────┤
-│                requests │                 6 │                 0 │
-├─────────────────────────┼───────────────────┼───────────────────┤
-│            test-scripts │                12 │                 0 │
-├─────────────────────────┼───────────────────┼───────────────────┤
-│      prerequest-scripts │                 1 │                 0 │
-├─────────────────────────┼───────────────────┼───────────────────┤
-│              assertions │                18 │                 0 │
-├─────────────────────────┴───────────────────┴───────────────────┤
-│ total run duration: 497ms                                       │
-├─────────────────────────────────────────────────────────────────┤
-│ total data received: 4.87kB (approx)                            │
-├─────────────────────────────────────────────────────────────────┤
-│ average response time: 58ms [min: 10ms, max: 149ms, s.d.: 42ms] │
-└─────────────────────────────────────────────────────────────────┘
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                 6 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                12 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                18 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 524ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 4.87kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 59ms [min: 5ms, max: 161ms, s.d.: 48ms] │
+└────────────────────────────────────────────────────────────────┘

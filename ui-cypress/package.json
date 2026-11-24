@@ -1,0 +1,17 @@
+{
+  "name": "sq-heliofi-ui-cypress",
+  "version": "1.0.0",
+  "description": "Software Quality Ordinary Project (Team 14) - HelioFi UI E2E Automated Testing with Cypress & POM",
+  "scripts": {
+    "test": "cypress run",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:smoke": "cypress run --spec \"cypress/e2e/smoke/**/*.cy.js\"",
+    "cy:regression": "cypress run --spec \"cypress/e2e/regression/**/*.cy.js\"",
+    "test:smoke": "cypress run --spec \"cypress/e2e/smoke/**/*.cy.js\"",
+    "test:regression": "cypress run --spec \"cypress/e2e/regression/**/*.cy.js\""
+  },
+  "devDependencies": {
+    "cypress": "16.3.0"
+  }
+}

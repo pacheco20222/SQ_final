@@ -46,6 +46,6 @@ Delegate to the `sq-auditor` agent. Present its scorecard.
 4. Smoke vs regression in one sentence: smoke is the gate, regression is the full re-run.
 5. End with: "Ready for the next level when you are."
 
-For Step 2, also mention the defect story: the first run found BUG-01..03.
+For Step 2, also mention the defect story: the first run found BUG-04..06.
 - Evidence: `evidence/api/*_before_fix.txt` and `exploratory/bug-reports/`.
 - The fix was test-first in the backend, then a confirmation retest went green.

@@ -732,7 +732,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test('API-RG-04 [BVA][Negative] negative capacity is rejected (BUG-01)', () => {",
+                      "pm.test('API-RG-04 [BVA][Negative] negative capacity is rejected (BUG-04)', () => {",
                       "      pm.response.to.have.status(400);",
                       "      pm.expect(pm.response.json()).to.have.property('installed_capacity_kw');",
                       "  });"
@@ -1291,7 +1291,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test('API-RG-16 [POISED-Data][Negative] duplicate inverter serial is rejected (BUG-03)', () => {",
+                      "pm.test('API-RG-16 [POISED-Data][Negative] duplicate inverter serial is rejected (BUG-06)', () => {",
                       "      pm.response.to.have.status(400);",
                       "      pm.expect(pm.response.json()).to.have.property('inverter_serial');",
                       "  });"

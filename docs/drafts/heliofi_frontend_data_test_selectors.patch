@@ -1,0 +1,363 @@
+diff --git a/src/components/ConfirmDialog.tsx b/src/components/ConfirmDialog.tsx
+index fc4d701..e6ad22b 100644
+--- a/src/components/ConfirmDialog.tsx
++++ b/src/components/ConfirmDialog.tsx
+@@ -81,6 +81,7 @@ export default function ConfirmDialog({
+           <motion.div
+             ref={dialogRef}
+             role="alertdialog"
++            data-test="confirm-dialog"
+             tabIndex={-1}
+             aria-modal="true"
+             aria-labelledby="confirm-dialog-title"
+@@ -92,15 +93,16 @@ export default function ConfirmDialog({
+             className="w-full max-w-sm space-y-4 rounded border border-[var(--color-bg-border)] bg-[var(--color-bg-surface)] p-5 shadow-[var(--shadow-elevated)]"
+             onClick={(e) => e.stopPropagation()}
+           >
+-            <h2 id="confirm-dialog-title" className="text-sm font-sans font-medium text-[var(--color-text-primary)]">
++            <h2 id="confirm-dialog-title" data-test="confirm-dialog-title" className="text-sm font-sans font-medium text-[var(--color-text-primary)]">
+               {title}
+             </h2>
+-            <p className="text-xs font-sans text-[var(--color-text-secondary)]">
++            <p data-test="confirm-dialog-message" className="text-xs font-sans text-[var(--color-text-secondary)]">
+               {message}
+             </p>
+             <div className="flex justify-end gap-2 pt-1">
+               <button
+                 type="button"
++                data-test="confirm-dialog-cancel"
+                 disabled={pending}
+                 onClick={onCancel}
+                 className="min-h-11 rounded border border-[var(--color-bg-border)] bg-[var(--color-bg-elevated)] px-3 py-1.5 font-mono text-xs text-[var(--color-text-secondary)] disabled:opacity-45"
+@@ -109,6 +111,7 @@ export default function ConfirmDialog({
+               </button>
+               <button
+                 type="button"
++                data-test="confirm-dialog-confirm"
+                 disabled={pending}
+                 onClick={onConfirm}
+                 className={`min-h-11 rounded px-3 py-1.5 font-mono text-xs disabled:opacity-45 ${danger ? 'bg-[var(--color-danger)] text-[var(--color-on-brand)]' : 'bg-[var(--color-brand)] text-[var(--color-on-brand)]'}`}
+diff --git a/src/components/Sidebar.tsx b/src/components/Sidebar.tsx
+index 23129c4..4209300 100644
+--- a/src/components/Sidebar.tsx
++++ b/src/components/Sidebar.tsx
+@@ -110,6 +110,7 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
+ 
+   return (
+     <aside
++      data-test="sidebar"
+       className={`fixed lg:static inset-y-0 left-0 h-screen lg:h-full z-40 lg:z-auto flex flex-col transition-transform duration-200 ease-out ${open ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}
+       style={{
+         width: '220px',
+@@ -143,10 +144,10 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
+         </button>
+       </div>
+ 
+-      <nav className="flex-1 px-3 py-4 flex flex-col gap-0.5">
++      <nav data-test="sidebar-nav" className="flex-1 px-3 py-4 flex flex-col gap-0.5">
+         {items.map((item, i) => (
+           <Fragment key={item.to}>
+-          <NavLink to={item.to} className="group relative" onClick={onClose}>
++          <NavLink to={item.to} data-test={`nav-link-${item.to.replace(/^\//, '').replace(/\//g, '-')}`} className="group relative" onClick={onClose}>
+             {({ isActive }) => (
+               <motion.div
+                 initial={{ opacity: 0, x: -4 }}
+@@ -227,6 +228,7 @@ function ComercialGroup({
+             <div className="mt-0.5">
+               <button
+                 type="button"
++                data-test="nav-commercial-toggle"
+                 onClick={onToggle}
+                 aria-expanded={open}
+                 aria-controls="nav-comercial-items"
+@@ -258,7 +260,7 @@ function ComercialGroup({
+                 <div className="min-h-0">
+                   <div className="mt-0.5 grid gap-0.5 pl-4">
+                     {items.map((item) => (
+-                      <NavLink key={item.to} to={item.to} className="group relative" onClick={onNavigate} aria-current={item.active ? 'page' : false}>
++                      <NavLink key={item.to} to={item.to} data-test={`nav-link-${item.to.replace(/^\//, '').replace(/\//g, '-')}`} className="group relative" onClick={onNavigate} aria-current={item.active ? 'page' : false}>
+                         <motion.div
+                           className="flex min-h-11 items-center gap-3 rounded px-3 py-2 text-sm"
+                           style={{
+diff --git a/src/components/TopBar.tsx b/src/components/TopBar.tsx
+index f604a94..4bb5688 100644
+--- a/src/components/TopBar.tsx
++++ b/src/components/TopBar.tsx
+@@ -94,6 +94,7 @@ export default function TopBar({ title, onMenuClick }: TopBarProps) {
+ 
+   return (
+     <header
++      data-test="topbar"
+       className="flex items-center justify-between px-4 lg:px-6 h-12 shrink-0"
+       style={{
+         backgroundColor: 'var(--color-bg-surface)',
+@@ -110,7 +111,7 @@ export default function TopBar({ title, onMenuClick }: TopBarProps) {
+           <Menu size={18} />
+         </button>
+         <BrandLogo className="h-8 w-[3.4rem] shrink-0 lg:hidden" />
+-        <h1 className="text-sm font-sans font-medium truncate" style={{ color: 'var(--color-text-primary)' }}>
++        <h1 data-test="topbar-title" className="text-sm font-sans font-medium truncate" style={{ color: 'var(--color-text-primary)' }}>
+           {title}
+         </h1>
+       </div>
+@@ -203,10 +204,11 @@ export default function TopBar({ title, onMenuClick }: TopBarProps) {
+         )}
+ 
+         <div className="flex items-center gap-2">
+-          <span className="hidden sm:inline text-xs font-mono" style={{ color: 'var(--color-text-secondary)' }}>
++          <span data-test="topbar-user-email" className="hidden sm:inline text-xs font-mono" style={{ color: 'var(--color-text-secondary)' }}>
+             {user?.email}
+           </span>
+           <span
++            data-test="topbar-user-role"
+             className="text-xs font-mono px-1.5 py-0.5 rounded"
+             style={{
+               color: 'var(--color-brand-hover)',
+@@ -236,6 +238,7 @@ export default function TopBar({ title, onMenuClick }: TopBarProps) {
+         <div className="w-px h-4" style={{ backgroundColor: 'var(--color-bg-border)' }} />
+ 
+         <button
++          data-test="logout-button"
+           onClick={() => { void handleLogout() }}
+           disabled={loggingOut}
+           className="flex items-center gap-1.5 text-xs transition-colors px-2 py-1 rounded"
+@@ -245,7 +248,7 @@ export default function TopBar({ title, onMenuClick }: TopBarProps) {
+           <span className="hidden sm:inline">{t('nav.logout')}</span>
+         </button>
+         {logoutError && (
+-          <span className="text-xs font-sans max-w-[10rem] truncate" style={{ color: 'var(--color-danger)' }} title={logoutError}>
++          <span data-test="logout-error" className="text-xs font-sans max-w-[10rem] truncate" style={{ color: 'var(--color-danger)' }} title={logoutError}>
+             {logoutError}
+           </span>
+         )}
+diff --git a/src/components/quoting/LoadError.tsx b/src/components/quoting/LoadError.tsx
+index 3672616..aed3351 100644
+--- a/src/components/quoting/LoadError.tsx
++++ b/src/components/quoting/LoadError.tsx
+@@ -10,12 +10,14 @@ export default function LoadError({ message, onRetry }: LoadErrorProps) {
+   return (
+     <div
+       role="alert"
++      data-test="load-error-banner"
+       className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--color-bg-border)]
+         bg-[var(--color-bg-surface)] p-4 text-sm text-[var(--color-danger)]"
+     >
+-      <span>{message}</span>
++      <span data-test="load-error-message">{message}</span>
+       <button
+         type="button"
++        data-test="load-error-retry"
+         onClick={onRetry}
+         className="cursor-pointer rounded-lg border border-[var(--color-bg-border)] px-3 py-1.5 text-sm text-[var(--color-text-primary)]"
+       >
+diff --git a/src/pages/Login.tsx b/src/pages/Login.tsx
+index cecb493..4cfdbaa 100644
+--- a/src/pages/Login.tsx
++++ b/src/pages/Login.tsx
+@@ -55,6 +55,7 @@ export default function Login() {
+   return (
+     <AuthFrame>
+       <form
++        data-test="login-form"
+         onSubmit={(e) => { void handleSubmit(e) }}
+         className="space-y-4 rounded p-5"
+         style={{ backgroundColor: 'var(--color-bg-surface)', border: '1px solid var(--color-bg-border)', boxShadow: 'var(--shadow-card)' }}
+@@ -69,6 +70,7 @@ export default function Login() {
+           </label>
+           <input
+             id="email"
++            data-test="login-email"
+             type="email"
+             autoComplete="email"
+             value={email}
+@@ -84,6 +86,7 @@ export default function Login() {
+           </label>
+           <input
+             id="password"
++            data-test="login-password"
+             type="password"
+             autoComplete="current-password"
+             value={password}
+@@ -94,13 +97,14 @@ export default function Login() {
+         </div>
+ 
+         {error && (
+-          <p className="text-xs font-sans" style={{ color: 'var(--color-danger)' }}>
++          <p data-test="login-error" className="text-xs font-sans" style={{ color: 'var(--color-danger)' }}>
+             {error}
+           </p>
+         )}
+ 
+         <button
+           type="submit"
++          data-test="login-submit"
+           disabled={submitting}
+           className="w-full py-2 rounded text-sm font-sans font-medium transition-colors"
+           style={{ backgroundColor: 'var(--color-brand)', color: '#fff', opacity: submitting ? 0.6 : 1 }}
+@@ -110,6 +114,7 @@ export default function Login() {
+ 
+         <Link
+           to="/forgot-password"
++          data-test="forgot-password-link"
+           className="block text-center text-xs font-sans"
+           style={{ color: 'var(--color-text-muted)' }}
+         >
+diff --git a/src/pages/quoting/Contacts.tsx b/src/pages/quoting/Contacts.tsx
+index 5e3bdc8..9c5ca7e 100644
+--- a/src/pages/quoting/Contacts.tsx
++++ b/src/pages/quoting/Contacts.tsx
+@@ -62,9 +62,10 @@ export default function Contacts() {
+         <Link to="/quoting" className="text-[var(--color-brand)]">{t('quoting.home')}</Link> / {t('quoting.contacts.title')}
+       </nav>
+       <header className="flex flex-wrap items-center justify-between gap-3">
+-        <h1 className="text-[17px] font-semibold text-[var(--color-text-primary)]">{t('quoting.contacts.title')}</h1>
++        <h1 data-test="clients-heading" className="text-[17px] font-semibold text-[var(--color-text-primary)]">{t('quoting.contacts.title')}</h1>
+         <button
+           type="button"
++          data-test="new-client-button"
+           onClick={() => openDrawer(null)}
+           className="cursor-pointer rounded-lg bg-[var(--color-brand)] px-4 py-2 text-sm font-medium text-[var(--color-on-brand)]"
+         >
+@@ -74,6 +75,7 @@ export default function Contacts() {
+ 
+       <input
+         type="search"
++        data-test="clients-search-input"
+         value={search}
+         onChange={(event) => { setSearch(event.target.value); setPage(1) }}
+         aria-label={t('quoting.contacts.searchLabel')}
+@@ -81,12 +83,12 @@ export default function Contacts() {
+         className={`${fieldClass} mt-0 max-w-sm`}
+       />
+ 
+-      {deleteError && <p role="alert" className="text-sm text-[var(--color-danger)]">{deleteError}</p>}
++      {deleteError && <p role="alert" data-test="clients-delete-error" className="text-sm text-[var(--color-danger)]">{deleteError}</p>}
+ 
+       {contacts.isError && !contacts.data && (
+         <LoadError message={t('quoting.contacts.loadError')} onRetry={() => void contacts.refetch()} />
+       )}
+-      {contacts.isError && contacts.data && <p role="alert" className="text-sm text-[var(--color-danger)]">{t('quoting.contacts.loadError')} <button type="button" className="cursor-pointer underline" onClick={() => void contacts.refetch()}>{t('quoting.list.retry')}</button></p>}
++      {contacts.isError && contacts.data && <p role="alert" data-test="clients-load-error" className="text-sm text-[var(--color-danger)]">{t('quoting.contacts.loadError')} <button type="button" className="cursor-pointer underline" onClick={() => void contacts.refetch()}>{t('quoting.list.retry')}</button></p>}
+ 
+       {contacts.isPending && (
+         <div className="space-y-2" aria-busy="true">
+@@ -95,7 +97,7 @@ export default function Contacts() {
+       )}
+ 
+       {isEmpty && (
+-        <div className="rounded-lg border border-dashed border-[var(--color-bg-border)] p-8 text-center">
++        <div data-test="clients-empty-state" className="rounded-lg border border-dashed border-[var(--color-bg-border)] p-8 text-center">
+           <h2 className="text-[15px] font-semibold text-[var(--color-text-primary)]">
+             {t(debouncedSearch ? 'quoting.contacts.noResults' : 'quoting.contacts.emptyTitle')}
+           </h2>
+@@ -106,6 +108,7 @@ export default function Contacts() {
+       {contacts.data && contacts.data.results.length > 0 && (
+         <div
+           role="table"
++          data-test="clients-table"
+           aria-label={t('quoting.contacts.listLabel')}
+           className="overflow-hidden rounded-lg border border-[var(--color-bg-border)] bg-[var(--color-bg-surface)]"
+         >
+diff --git a/src/pages/quoting/contacts/ContactAccessFields.tsx b/src/pages/quoting/contacts/ContactAccessFields.tsx
+index f1b6d4d..cbffc16 100644
+--- a/src/pages/quoting/contacts/ContactAccessFields.tsx
++++ b/src/pages/quoting/contacts/ContactAccessFields.tsx
+@@ -13,6 +13,7 @@ export default function ContactAccessFields({ checked, hasEmail, onChange }: Con
+       <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-[var(--color-text-primary)] has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60">
+         <input
+           type="checkbox"
++          data-test="client-create-access-checkbox"
+           checked={checked}
+           disabled={!hasEmail}
+           onChange={(event) => onChange(event.target.checked)}
+diff --git a/src/pages/quoting/contacts/ContactForm.tsx b/src/pages/quoting/contacts/ContactForm.tsx
+index 5491fb0..3fc4af8 100644
+--- a/src/pages/quoting/contacts/ContactForm.tsx
++++ b/src/pages/quoting/contacts/ContactForm.tsx
+@@ -71,12 +71,13 @@ export default function ContactForm({ contact, onDone, onPendingChange, onDirtyC
+   }
+ 
+   return (
+-    <form onSubmit={submit} className="grid gap-4 p-5">
++    <form data-test="client-form" onSubmit={submit} className="grid gap-4 p-5">
+       {fields.map((field) => (
+         <div key={field}>
+           <FieldLabel>{t(`quoting.contacts.drawer.${field}`)}
+             {field === 'notes' ? (
+               <textarea
++                data-test="client-notes-input"
+                 value={values.notes}
+                 rows={4}
+                 onChange={(event) => { setDirty(true); setValues({ ...values, notes: event.target.value }) }}
+@@ -86,6 +87,7 @@ export default function ContactForm({ contact, onDone, onPendingChange, onDirtyC
+               />
+             ) : (
+               <input
++                data-test={`client-${field}-input`}
+                 value={values[field]}
+                 type={field === 'email' ? 'email' : field === 'phone' ? 'tel' : 'text'}
+                 onChange={(event) => { setDirty(true); setValues({ ...values, [field]: event.target.value }) }}
+@@ -103,10 +105,11 @@ export default function ContactForm({ contact, onDone, onPendingChange, onDirtyC
+         </div>
+       ))}
+       {!contact && <ContactAccessFields checked={wantsAccess} hasEmail={hasEmail} onChange={setAccessChoice} />}
+-      {failed && <p role="alert" className="text-sm text-[var(--color-danger)]">{t('quoting.contacts.drawer.saveError')}</p>}
++      {failed && <p role="alert" data-test="client-save-error" className="text-sm text-[var(--color-danger)]">{t('quoting.contacts.drawer.saveError')}</p>}
+       <div className="flex justify-end gap-2">
+         <button
+           type="button"
++          data-test="client-cancel-button"
+           onClick={onDone}
+           disabled={save.isPending}
+           className="cursor-pointer rounded-lg border border-[var(--color-bg-border)] px-3 py-2 text-sm text-[var(--color-text-secondary)]"
+@@ -115,6 +118,7 @@ export default function ContactForm({ contact, onDone, onPendingChange, onDirtyC
+         </button>
+         <button
+           type="submit"
++          data-test="client-save-button"
+           disabled={save.isPending}
+           className="cursor-pointer rounded-lg bg-[var(--color-brand)] px-4 py-2 text-sm font-medium text-[var(--color-on-brand)]
+             disabled:cursor-not-allowed disabled:opacity-60"
+diff --git a/src/pages/quoting/contacts/ContactRow.tsx b/src/pages/quoting/contacts/ContactRow.tsx
+index f13d3f6..5314c7d 100644
+--- a/src/pages/quoting/contacts/ContactRow.tsx
++++ b/src/pages/quoting/contacts/ContactRow.tsx
+@@ -66,18 +66,20 @@ export default function ContactRow({ contact, onEdit, onDelete }: ContactRowProp
+   return (
+     <div
+       role="row"
++      data-test="client-row"
+       className={`grid gap-1 border-b border-[var(--color-bg-border)] px-4 py-3 last:border-b-0 md:items-center md:gap-4 ${contactGridClass}`}
+     >
+       <div role="cell" className="min-w-0">
+         <Link
+           to={`/quoting/clients/${encodeURIComponent(contact.id)}`}
++          data-test="client-row-name"
+           title={contact.name}
+           className="block min-w-0 break-words text-sm font-medium text-[var(--color-text-primary)] underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)] md:truncate"
+         >
+           {contact.name}
+         </Link>
+       </div>
+-      <div role="cell" title={contact.email} className="min-w-0 break-words text-sm text-[var(--color-text-secondary)] md:truncate">{contact.email}</div>
++      <div role="cell" data-test="client-row-email" title={contact.email} className="min-w-0 break-words text-sm text-[var(--color-text-secondary)] md:truncate">{contact.email}</div>
+       <div role="cell" className="flex min-w-0 flex-wrap items-center gap-x-2">
+         <AccessChip contact={contact} />
+         {canInvite && (
+@@ -92,13 +94,14 @@ export default function ContactRow({ contact, onEdit, onDelete }: ContactRowProp
+           </button>
+         )}
+       </div>
+-      <div role="cell" className="font-mono text-xs text-[var(--color-text-secondary)]">{contact.phone}</div>
++      <div role="cell" data-test="client-row-phone" className="font-mono text-xs text-[var(--color-text-secondary)]">{contact.phone}</div>
+       <div role="cell" className="flex gap-1 md:justify-end">
+-        <button type="button" onClick={() => onEdit(contact)} aria-label={t('quoting.contacts.editAria', { name: contact.name })} className={actionClass}>
++        <button type="button" data-test="client-edit-button" onClick={() => onEdit(contact)} aria-label={t('quoting.contacts.editAria', { name: contact.name })} className={actionClass}>
+           {t('quoting.contacts.edit')}
+         </button>
+         <button
+           type="button"
++          data-test="client-delete-button"
+           onClick={() => onDelete(contact)}
+           aria-label={t('quoting.contacts.deleteAria', { name: contact.name })}
+           className={`${actionClass} hover:text-[var(--color-danger)]`}

@@ -1,6 +1,8 @@
 # SQ Project — Pyramid-Driven Quality on HelioFi OS
 
-Software Quality, period 202660, Group 1. Team: `<Partner A>`, `<Partner B>`.
+Software Quality, period 202660, Group 1 (Tue/Thu), Team 14.
+- Partner A: Jose Ricardo Pacheco Chanico. Owns SUT setup, strategy, Jest, Postman/Newman and packaging.
+- Partner B: Patrick Rafael Ortiz Meron. Owns the UI plans, Cypress, exploratory testing, evidence and the deck.
 SUT: HelioFi OS (solar monitoring + quoting). Django REST API + React UI.
 
 ## Folder map
@@ -47,7 +49,15 @@ Reports: `api-postman/newman-report/*.html` (bodies/headers redacted with `skipS
 Postman app: Import the collection + your local env, then use the Runner.
 
 ## 4. UI (Cypress)
-`<Partner B: install + smoke/regression headless commands, cypress.env.json from example>`
+Needs the frontend running at `http://127.0.0.1:5175` (`heliofi_frontend`, branch `ordinario-pacheco`, which has the `data-test` selectors).
+```bash
+cd ui-cypress && npm ci
+cp cypress.env.example.json cypress.env.json   # QA installer email + password (git-ignored)
+npm run cy:smoke        # 5 tests, gate
+npm run cy:regression   # 13 tests
+npm run cy:run          # all, smoke first
+```
+Headless outputs go to `evidence/ui/`.
 
 ## Notes
 - Tests run only against the local SUT, never the deployed site.

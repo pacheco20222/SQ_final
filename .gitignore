@@ -1,12 +1,23 @@
+# Dependencies
 node_modules/
+**/node_modules/
+
+# Coverage and transient Cypress artifacts
 coverage/
-cypress/videos/
-cypress/screenshots/
+**/coverage/
+ui-cypress/cypress/videos/
+ui-cypress/cypress/screenshots/
+ui-cypress/cypress/downloads/
+
+# Local secrets and environment files (never commit real credentials)
 *.env
 .env*
 !*.example
-cypress.env.json
+**/cypress.env.json
 api-postman/*_local.postman_environment.json
 !api-postman/*.example.json
+
+# OS / editor / packaging
 .DS_Store
+Thumbs.db
 *.zip
