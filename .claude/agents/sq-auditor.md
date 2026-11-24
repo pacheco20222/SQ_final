@@ -28,7 +28,7 @@ Plus `docs/` and `evidence/`.
 | API | `cd api-postman && npm run api:smoke && npm run api:regression && npm run api:data` (needs `http://localhost:8000/healthz` = 200) |
 | UI | headless scripts from `ui-cypress/package.json`, if present |
 
-Record passed/total, duration and coverage per suite.
+Record passed/total, duration and coverage per suite. Read coverage from Jest's `Coverage summary` lines by name (Statements, Branches, Functions, Lines), never by column position. Count planned cases by unique plan IDs, not by test executions (`test.each` runs one ID several times).
 
 ## 2. Check the rubric (mark ✅ / ❌ / ⚠️ with the file as proof)
 - **Plans:** `docs/Test_Plans.xlsx` has 6 plan sheets plus Summary and Traceability.

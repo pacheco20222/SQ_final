@@ -7,7 +7,7 @@ Data reset with `seed_qa` before each run. All numbers from commands run in this
 | --- | --- | --- | --- | --- |
 | Unit | smoke | 6/6 (3 suites) | 0.27 s | - |
 | Unit | regression | 32/32 (3 suites) | 0.17 s | - |
-| Unit | coverage (all) | 38/38 (6 suites) | 0.26 s | stmts 93.63 / branch 84.94 / funcs 88.23 / lines 91.66 (threshold 70 met) |
+| Unit | coverage (all) | 38/38 (6 suites) | 0.26 s | stmts 91.66 / branch 84.94 / funcs 88.23 / lines 93.63 (threshold 70 met) |
 | API | smoke | 18/18 assertions | 0.5 s | - |
 | API | regression | 74/74 assertions | 1.9 s | - |
 | API | data-driven | 60/60 assertions, 10 iterations | 2.3 s | - |
@@ -26,7 +26,7 @@ Planned (Test_Plans.xlsx): unit 6/20, API 6/18, UI 5/13. Pyramid 26 > 24 > 18 OK
 | Unit: *.test.js, smoke/regression split, npm test | OK | unit-jest/__tests__ |
 | Unit: AAA comments, >= 6 matchers (15 used) | OK | unit-jest/__tests__ |
 | Unit: frozen fixture + factory + hooks | OK | fixtures/proposal.fixture.js, factories.js |
-| Unit: threshold in jest.config.js, stmts >= 70 | OK | unit-jest/jest.config.js (93.63) |
+| Unit: threshold in jest.config.js, stmts >= 70 | OK | unit-jest/jest.config.js (91.66) |
 | API: v2.1, Smoke/Regression, CSV 10 rows + expectedStatus | OK | api-postman/data/asset_boundaries.csv |
 | API: status/body/header/time, chaining POST/PATCH/DELETE | OK | collection (to.have.status x31, responseTime x2) |
 | API: POISED 6 areas (P3 O2 I2 S4 E3 D5 requests) | OK | Regression subfolders |
