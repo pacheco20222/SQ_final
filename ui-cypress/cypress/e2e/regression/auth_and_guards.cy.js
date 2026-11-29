@@ -2,13 +2,8 @@ import users from '../../fixtures/users.json';
 import loginPage from '../../pages/LoginPage';
 import clientsPage from '../../pages/ClientsPage';
 
-/**
- * HelioFi OS — UI Regression Suite (Part 1: Authentication Decision Table & Session Guards)
- *
- * Techniques covered:
- *   - Decision Table on login credentials (email valid/empty × password valid/wrong/empty)
- *   - State Transition on authentication guards (logged-out direct route access; 401 session expiry)
- */
+// UI regression, part 1: login decision table and route guards (R-01).
+// Decision table: email valid/empty x password valid/wrong/empty. State transition: logged out, 401 expiry.
 describe('Regression - Authentication Decision Table & Route Guards', () => {
   before(() => {
     cy.request('/').its('status').should('eq', 200);
@@ -24,7 +19,7 @@ describe('Regression - Authentication Decision Table & Route Guards', () => {
       loginPage.visit();
     });
 
-    // Expands users.invalid into 4 distinct test cases (UI-RG-01 .. UI-RG-04)
+    // one test per row of users.invalid (UI-RG-01 to 04)
     users.invalid.forEach(({ id, case: scenario, technique, username, password, expectsApiCall, error }) => {
       it(`${id} [${technique}][Negative] rejects login for ${scenario}`, () => {
         // Arrange
@@ -74,7 +69,7 @@ describe('Regression - Authentication Decision Table & Route Guards', () => {
     });
 
     it('UI-RG-06 [State Transition][Edge] transitions user back to /login when API and refresh return 401', () => {
-      // Arrange: start from authenticated session, then stub expired/revoked tokens (401)
+      // Arrange: logged in, then the API answers 401 as if the token expired
       cy.loginBySession();
       cy.intercept('GET', /\/api\/v1\/quoting\/contacts\/(\?.*)?$/, {
         statusCode: 401,
@@ -88,7 +83,7 @@ describe('Regression - Authentication Decision Table & Route Guards', () => {
       // Act
       clientsPage.visit();
 
-      // Assert: AuthInit / Axios 401 interceptor clears session and routes cleanly to /login
+      // Assert: the 401 handler clears the session and goes to /login
       cy.wait('@expiredRefreshCall').its('response.statusCode').should('eq', 401);
       cy.url().should('include', '/login');
       loginPage.elements.form().should('be.visible');

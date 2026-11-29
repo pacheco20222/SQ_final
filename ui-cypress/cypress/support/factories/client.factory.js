@@ -1,11 +1,4 @@
-/**
- * Factory: buildClient (Dynamic Fixture — Factory Pattern)
- *
- * Course Pattern (Section 7):
- *   A factory answers "give me a client entity", returns a plain JavaScript object
- *   with sensible defaults + caller overrides + a monotonically increasing counter
- *   for uniqueness, and NEVER invokes Cypress (`cy`) commands directly.
- */
+// Dynamic fixture: defaults + overrides, counter keeps each client unique. No cy calls here.
 let clientCounter = 0;
 
 export const buildClient = (overrides = {}) => {

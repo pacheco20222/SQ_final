@@ -4,7 +4,7 @@ const { defineConfig } = require('cypress');
 module.exports = defineConfig({
   e2e: {
     baseUrl: 'http://127.0.0.1:5175',
-    // Enforce Testing Pyramid gate order: Smoke specs execute before Regression specs
+    // smoke runs before regression
     specPattern: [
       'cypress/e2e/smoke/**/*.cy.js',
       'cypress/e2e/regression/**/*.cy.js',
@@ -19,11 +19,11 @@ module.exports = defineConfig({
     screenshotOnRunFailure: true,
     setupNodeEvents(on, config) {
       on('before:run', () => {
-        // Best-effort reset of local DRF Redis 10/min auth rate-limit window before back-to-back CLI runs
+        // clear the local 10/min login throttle in Redis between runs
         try {
           execSync('docker exec heliofi_redis redis-cli -n 1 FLUSHDB', { stdio: 'ignore' });
         } catch (_) {
-          // No-op if Docker CLI is unavailable
+          // skip if Docker is not available
         }
       });
       return config;

@@ -1,15 +1,5 @@
-/**
- * Page Object: ClientsPage (Cotizador -> Clientes / Contacts CRM)
- *
- * Selector Strategy (Brief 4.F & Course UI Unit):
- *   1. [data-test="..."] attributes for page controls, table rows, drawer inputs, buttons, and error banners.
- *   2. Semantic #id selectors (#quoting-drawer-title, #contact-name-error, #contact-email-error, #contact-access-help)
- *      existing natively in the HelioFi accessible form components.
- *   3. ARIA role selectors ([role="dialog"]) for modal drawer container checks.
- *   4. Scoped interactions with .within() inside [data-test="client-form"] and [data-test="confirm-dialog"].
- *   5. cy.contains('[data-test="client-row"]', name) justified to locate a dynamic row by unique entity name
- *      rather than brittle row indexes (nth-child).
- */
+// Page object for Clientes (CRM). Selectors: data-test first, then #id, then [role].
+// Rows are found by client name with cy.contains, never by position.
 class ClientsPage {
   elements = {
     heading: () => cy.get('[data-test="clients-heading"]'),
@@ -22,7 +12,7 @@ class ClientsPage {
     loadErrorMessage: () => cy.get('[data-test="load-error-message"]'),
     loadErrorRetryButton: () => cy.get('[data-test="load-error-retry"]'),
 
-    // Drawer & Client Form
+    // drawer and form
     drawerDialog: () => cy.get('[role="dialog"]'),
     drawerTitle: () => cy.get('#quoting-drawer-title'),
     clientForm: () => cy.get('[data-test="client-form"]'),
@@ -38,7 +28,7 @@ class ClientsPage {
     emailFieldError: () => cy.get('#contact-email-error'),
     emailLockedNotice: () => cy.contains('[data-test="client-form"] p', 'El correo no se puede cambiar mientras el cliente tiene acceso.'),
 
-    // ConfirmDialog (Delete & Discard unsaved changes)
+    // confirm dialog (delete, discard changes)
     confirmDialog: () => cy.get('[data-test="confirm-dialog"]'),
     confirmDialogTitle: () => cy.get('[data-test="confirm-dialog-title"]'),
     confirmDialogMessage: () => cy.get('[data-test="confirm-dialog-message"]'),
@@ -54,10 +44,7 @@ class ClientsPage {
     this.elements.newClientButton().click();
   }
 
-  /**
-   * Fills the Client Drawer form scoped inside [data-test="client-form"].
-   * Supports unchecking portal access invitation so pure CRM tests do not send setup emails.
-   */
+  // fills the form; portal access stays unchecked so no invitation email is sent
   fillClientForm({ name, email, phone, notes, createAccess = false }) {
     this.elements.clientForm().within(() => {
       this.elements.nameInput().clear();

@@ -1,10 +1,4 @@
-/**
- * Helper: clientForm.helper.js
- *
- * Course Pattern (Section 7):
- *   Pure utility functions for boundary-value string generation and text normalization,
- *   keeping test specs concise and self-documenting.
- */
+// Helpers for boundary-length strings and text normalisation.
 export const repeatCharToLength = (prefix, targetLength, fillChar = 'x') => {
   if (prefix.length >= targetLength) {
     return prefix.slice(0, targetLength);

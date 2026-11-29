@@ -1,12 +1,4 @@
-/**
- * Page Object: LoginPage
- *
- * Selector Strategy (Brief 4.F & Course UI Unit):
- *   1. [data-test="..."] attributes added on the 'ordinario' branch of heliofi_frontend (preferred).
- *   2. Semantic #id attributes (#email, #password) when verifying label-input linkage.
- *   3. Scoped queries with .within() inside [data-test="login-form"] so selectors never leak across components.
- *   4. Zero layout-dependent, nth-child, or Tailwind utility-class selectors.
- */
+// Page object for the login form. data-test selectors (added on the ordinario branch), then #email / #password.
 class LoginPage {
   elements = {
     form: () => cy.get('[data-test="login-form"]'),
@@ -21,10 +13,7 @@ class LoginPage {
     cy.visit('/login');
   }
 
-  /**
-   * Performs the UI login interaction inside the scoped form.
-   * Masks password in Cypress runner logs ({ log: false }) to prevent credential exposure.
-   */
+  // log: false keeps the password out of the Cypress log
   login(email, password) {
     this.elements.form().within(() => {
       this.elements.emailInput().clear();

@@ -1,15 +1,8 @@
 import clientsPage from '../../pages/ClientsPage';
 import { repeatCharToLength } from '../../support/helpers/clientForm.helper';
 
-/**
- * HelioFi OS — UI Regression Suite (Part 2: Clients CRM CRUD, BVA/EP Validation & Fault Handling)
- *
- * Techniques covered:
- *   - Equivalence Partitioning (EP): full CRUD happy path & malformed domain-less email
- *   - Boundary Value Analysis (BVA): Contact.name min-1 (0 chars), max (255 chars), max+1 (256 chars)
- *   - Error Guessing: dirty-drawer Escape discard confirmation with special Spanish characters; stubbed 500 recovery
- *   - State Transition & Selection (Exploratory CH-03 / BUG-01 feedback): empty list state & invited email lock
- */
+// UI regression, part 2: Clients CRUD, validation and error handling (R-03, R-04).
+// EP for CRUD and email, BVA on name (0/255/256), error guessing (Escape, 500), BUG-01 guard.
 describe('Regression - Clients CRM CRUD, Boundaries & Fault Tolerance', () => {
   before(() => {
     cy.request('/').its('status').should('eq', 200);
@@ -25,7 +18,7 @@ describe('Regression - Clients CRM CRUD, Boundaries & Fault Tolerance', () => {
   });
 
   it('UI-RG-07 [EP][Positive] completes Create -> Search -> Edit -> Delete lifecycle for a Client', () => {
-    // Arrange: generate unique client via factory custom command and spy on CRUD endpoints
+    // Arrange: unique client from the factory, spy on the CRUD calls
     cy.intercept('POST', '/api/v1/quoting/contacts/').as('createContact');
     cy.intercept('PATCH', '/api/v1/quoting/contacts/*/').as('updateContact');
     cy.intercept('DELETE', '/api/v1/quoting/contacts/*/').as('deleteContact');
@@ -36,23 +29,23 @@ describe('Regression - Clients CRM CRUD, Boundaries & Fault Tolerance', () => {
     cy.createClientEntity().then((client) => {
       const updatedPhone = '+529997778899';
 
-      // Act 1 — Create
+      // Act 1: create
       clientsPage.openCreateDrawer();
       clientsPage.fillClientForm(client);
       clientsPage.submitClientForm();
 
-      // Assert 1 — Created with 201 and persisted
+      // Assert 1: 201 and saved
       cy.wait('@createContact').then(({ response }) => {
         expect(response.statusCode).to.eq(201);
         expect(response.body.name).to.eq(client.name);
       });
 
-      // Act 2 — Search using element alias
+      // Act 2: search
       cy.get('@searchBox').clear().type(client.name);
       clientsPage.elements.rows().should('have.length', 1);
       clientsPage.rowByName(client.name).should('be.visible').and('contain.text', client.email);
 
-      // Act 3 — Edit phone & notes
+      // Act 3: edit phone and notes
       clientsPage.clickEditOnRow(client.name);
       clientsPage.elements.drawerTitle().should('have.text', 'Editar cliente');
       clientsPage.fillClientForm({
@@ -63,17 +56,17 @@ describe('Regression - Clients CRM CRUD, Boundaries & Fault Tolerance', () => {
       });
       clientsPage.submitClientForm();
 
-      // Assert 3 — Updated with 200 and new phone visible in row
+      // Assert 3: 200 and new phone in the row
       cy.wait('@updateContact').its('response.statusCode').should('eq', 200);
       clientsPage.rowByName(client.name).should('contain.text', updatedPhone);
 
-      // Act 4 — Delete via ConfirmDialog cleanup
+      // Act 4: delete
       clientsPage.clickDeleteOnRow(client.name);
       clientsPage.elements.confirmDialog().should('be.visible');
       clientsPage.elements.confirmDialogTitle().should('have.text', 'Eliminar cliente');
       clientsPage.confirmDialogAction();
 
-      // Assert 4 — Deleted with 204 and empty search result shown
+      // Assert 4: 204 and the search is empty
       cy.wait('@deleteContact').its('response.statusCode').should('eq', 204);
       clientsPage.elements
         .emptyState()
@@ -112,20 +105,20 @@ describe('Regression - Clients CRM CRUD, Boundaries & Fault Tolerance', () => {
     cy.intercept('DELETE', '/api/v1/quoting/contacts/*/').as('cleanupBoundaryClient');
     clientsPage.visit();
 
-    // Act 1 — Submit 256 chars (max + 1)
+    // Act 1: 256 chars (max+1)
     clientsPage.openCreateDrawer();
     clientsPage.fillClientForm({ name: overMaxName, email: '', phone: '', notes: 'BVA max+1 = 256' });
     clientsPage.submitClientForm();
 
-    // Assert 1 — Rejected with 400
+    // Assert 1: 400
     cy.wait('@postBoundaryName').its('response.statusCode').should('eq', 400);
     clientsPage.elements.nameFieldError().should('be.visible');
 
-    // Act 2 — Submit exact 255 chars (max)
+    // Act 2: 255 chars (max)
     clientsPage.fillClientForm({ name: exactMaxName, email: '', phone: '', notes: 'BVA max = 255' });
     clientsPage.submitClientForm();
 
-    // Assert 2 — Accepted with 201 and exact 255 length persisted
+    // Assert 2: 201 and 255 chars saved
     cy.wait('@postBoundaryName').then(({ response }) => {
       expect(response.statusCode).to.eq(201);
       expect(response.body.name).to.have.length(255);
@@ -133,14 +126,14 @@ describe('Regression - Clients CRM CRUD, Boundaries & Fault Tolerance', () => {
     clientsPage.searchByTerm(prefix);
     clientsPage.elements.rows().should('have.length', 1);
 
-    // Cleanup boundary record so DB stays tidy
+    // clean up the record
     clientsPage.clickDeleteOnRow(exactMaxName);
     clientsPage.confirmDialogAction();
     cy.wait('@cleanupBoundaryClient').its('response.statusCode').should('eq', 204);
   });
 
   it('UI-RG-10 [EP][Negative] rejects domain-less email loaded asynchronously via cy.fixture', () => {
-    // Arrange: asynchronous cy.fixture() pattern required by course rubric
+    // Arrange: async fixture with cy.fixture()
     cy.intercept('POST', '/api/v1/quoting/contacts/').as('postInvalidEmail');
     clientsPage.visit();
 
@@ -162,29 +155,29 @@ describe('Regression - Clients CRM CRUD, Boundaries & Fault Tolerance', () => {
     clientsPage.visit();
 
     cy.fixture('clients').then(({ specialCharsClient }) => {
-      // Act 1 — Dirty form with Mexican Spanish accents, ñ, and symbols, then press Escape
+      // Act 1: type accents, ñ and symbols, then Escape
       clientsPage.openCreateDrawer();
       clientsPage.fillClientForm(specialCharsClient);
       clientsPage.elements.nameInput().type('{esc}');
 
-      // Assert 1 — Discard confirmation dialog appears; cancelling keeps accented text intact
+      // Assert 1: discard dialog shows; cancel keeps the text
       clientsPage.elements.confirmDialog().should('be.visible');
       clientsPage.elements.confirmDialogTitle().should('have.text', '¿Descartar cambios?');
       clientsPage.cancelDialogAction();
       clientsPage.elements.nameInput().should('have.value', specialCharsClient.name);
       clientsPage.elements.notesInput().should('have.value', specialCharsClient.notes);
 
-      // Act 2 — Press Escape again and confirm discard
+      // Act 2: Escape again and confirm
       clientsPage.elements.nameInput().type('{esc}');
       clientsPage.confirmDialogAction();
 
-      // Assert 2 — Drawer closes cleanly without saving
+      // Assert 2: drawer closes, nothing saved
       clientsPage.elements.drawerDialog().should('not.exist');
     });
   });
 
   it('UI-RG-12 [Error Guessing][Negative] displays friendly LoadError banner on HTTP 500 and recovers on Retry', () => {
-    // Arrange: stub initial requests (React Query retry: 1 -> 2 attempts) with HTTP 500, then let retry pass through
+    // Arrange: first 2 calls return 500 (React Query retries once), then the real API
     let callCount = 0;
     cy.intercept('GET', /\/api\/v1\/quoting\/contacts\/(\?.*)?$/, (req) => {
       callCount += 1;
@@ -198,28 +191,28 @@ describe('Regression - Clients CRM CRUD, Boundaries & Fault Tolerance', () => {
       }
     }).as('contactsWithTransient500');
 
-    // Act 1 — Visit Clients while API returns 500
+    // Act 1: open Clients while the API fails
     clientsPage.visit();
     cy.wait('@contactsWithTransient500');
     cy.wait('@contactsWithTransient500');
 
-    // Assert 1 — Friendly Spanish LoadError banner is displayed with Retry control
+    // Assert 1: error banner with a retry button
     clientsPage.elements.loadErrorBanner().should('be.visible');
     clientsPage.elements
       .loadErrorMessage()
       .should('contain.text', 'No pudimos cargar tus clientes. Revisa tu conexión e intenta de nuevo.');
 
-    // Act 2 — Click Retry ('Reintentar')
+    // Act 2: click Reintentar
     clientsPage.elements.loadErrorRetryButton().should('be.visible').and('be.enabled').click();
 
-    // Assert 2 — Subsequent call succeeds (200) and table renders
+    // Assert 2: 200 and the table renders
     cy.wait('@contactsWithTransient500').its('response.statusCode').should('eq', 200);
     clientsPage.elements.table().should('be.visible');
     clientsPage.elements.loadErrorBanner().should('not.exist');
   });
 
   it('UI-RG-13 [State Transition][Edge] renders empty state and locks email for portal-invited client (Exploratory BUG-01)', () => {
-    // Part A: Selection heuristic 'none' — empty fixture list renders onboarding state
+    // Part A: empty list (Selection: none) shows the empty state
     cy.intercept('GET', /\/api\/v1\/quoting\/contacts\/(\?.*)?$/, { fixture: 'contacts_empty.json' }).as('emptyContacts');
     clientsPage.visit();
     cy.wait('@emptyContacts');
@@ -228,7 +221,7 @@ describe('Regression - Clients CRM CRUD, Boundaries & Fault Tolerance', () => {
       .should('be.visible')
       .and('contain.text', 'Aún no tienes clientes');
 
-    // Part B: Exploratory Session S-03 (BUG-01) regression guard — invited contact email is locked readOnly
+    // Part B: BUG-01 from S-03, the invited client's email is read-only
     cy.fixture('clients').then(({ invitedLockedClient }) => {
       cy.intercept('GET', /\/api\/v1\/quoting\/contacts\/(\?.*)?$/, {
         statusCode: 200,

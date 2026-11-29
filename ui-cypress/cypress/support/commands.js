@@ -3,10 +3,7 @@ import { buildClient } from './factories/client.factory';
 
 const CACHED_ACCESS_COOKIE = '__cy_access_token';
 
-/**
- * Resolves sensitive credentials from cypress.env.json via Cypress 16's secure cy.env() API
- * (keeping secrets in the Node host process and out of browser logs).
- */
+// Credentials come from cypress.env.json through cy.env(), never from the code.
 const resolveCredentials = (emailArg, passwordArg) => {
   if (emailArg && passwordArg) {
     return cy.wrap({ email: emailArg, password: passwordArg }, { log: false });
@@ -17,11 +14,7 @@ const resolveCredentials = (emailArg, passwordArg) => {
   }));
 };
 
-/**
- * 1. Simple Parent Custom Command: cy.login(email, password)
- *    Executes the full UI login flow via LoginPage POM.
- *    Defaults to credentials from cypress.env.json via cy.env() so secrets never appear in code.
- */
+// Parent command: cy.login() logs in through the UI form (LoginPage).
 Cypress.Commands.add('login', (emailArg, passwordArg) => {
   resolveCredentials(emailArg, passwordArg).then(({ email, password }) => {
     loginPage.visit();
@@ -29,13 +22,8 @@ Cypress.Commands.add('login', (emailArg, passwordArg) => {
   });
 });
 
-/**
- * 2. Session Parent Custom Command: cy.loginBySession(email, password)
- *    Uses cy.session() with validate() so non-login tests skip repeating the login form.
- *    Stores the real 15-minute signed JWT access token in the session cookie snapshot so
- *    cold-boot /api/v1/auth/refresh/ calls receive the valid JWT without rotating/blacklisting
- *    the refresh cookie or exhausting DRF's 10/min /auth/login/ throttle.
- */
+// Session command: cy.loginBySession() logs in once per user with cy.session().
+// Repeated logins hit the 10/min throttle and refresh-token rotation, which made tests flaky.
 Cypress.Commands.add('loginBySession', (emailArg, passwordArg) => {
   resolveCredentials(emailArg, passwordArg).then(({ email, password }) => {
     cy.session(
@@ -79,29 +67,18 @@ Cypress.Commands.add('loginBySession', (emailArg, passwordArg) => {
   });
 });
 
-/**
- * 3. Factory-Pattern Custom Command: cy.createClientEntity(overrides)
- *    Wraps the pure buildClient(overrides) factory and yields a unique client test object
- *    into the Cypress command chain.
- */
+// Factory command: cy.createClientEntity() yields a unique client from buildClient().
 Cypress.Commands.add('createClientEntity', (overrides = {}) => {
   return cy.wrap(buildClient(overrides), { log: false });
 });
 
-/**
- * 4. Dual Custom Command: cy.getByTest(id)
- *    Enforces the project's primary selector strategy ([data-test="..."]) both globally
- *    and when chained off a parent element.
- */
+// Dual command: cy.getByTest() works alone or chained from an element.
 Cypress.Commands.add('getByTest', { prevSubject: 'optional' }, (subject, id) => {
   const selector = `[data-test="${id}"]`;
   return subject ? cy.wrap(subject).find(selector) : cy.get(selector);
 });
 
-/**
- * 5. Child Custom Command: .normalizedText()
- *    Transforms a yielded DOM element into trimmed, single-spaced text for clean assertions.
- */
+// Child command: .normalizedText() returns the element text trimmed, single spaces.
 Cypress.Commands.add('normalizedText', { prevSubject: 'element' }, ($el) => {
   return $el.text().replace(/\s+/g, ' ').trim();
 });

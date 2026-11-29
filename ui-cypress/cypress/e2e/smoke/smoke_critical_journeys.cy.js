@@ -3,20 +3,15 @@ import loginPage from '../../pages/LoginPage';
 import navBar from '../../pages/NavBar';
 import clientsPage from '../../pages/ClientsPage';
 
-/**
- * HelioFi OS — UI Smoke Test Suite (Gate Suite)
- *
- * Purpose: Broad, lightweight verification of critical end-to-end user journeys.
- * Gate Rule: Must pass 100% (5/5) before executing the UI Regression suite.
- */
+// UI smoke: critical journeys. Must pass 5/5 before regression runs.
 describe('Smoke - HelioFi Critical UI Journeys', () => {
   before(() => {
-    // Entry criterion check: verify frontend dev server responds HTTP 200 before running suite
+    // entry criterion: the frontend answers 200
     cy.request('/').its('status').should('eq', 200);
   });
 
   afterEach(() => {
-    // Maintain strict test independence across runs
+    // keep tests independent
     cy.clearCookies();
     cy.clearLocalStorage();
   });
@@ -41,7 +36,7 @@ describe('Smoke - HelioFi Critical UI Journeys', () => {
       .and('have.attr', 'href', '/forgot-password');
   });
 
-  // Synchronous fixture expansion (users.valid) with password sourced securely via Cypress 16 cy.env()
+  // users.valid imported synchronously; the password comes from cy.env()
   users.valid.forEach(({ id, email, role, expectedRedirect }) => {
     it(`${id} [Decision Table][Positive] logs in with valid ${role} credentials`, () => {
       // Arrange
@@ -66,22 +61,22 @@ describe('Smoke - HelioFi Critical UI Journeys', () => {
     cy.loginBySession();
     cy.visit('/dashboard/installer');
 
-    // Act & Assert — Fleet Assets
+    // Act & Assert: Activos
     navBar.navigateToAssets();
     cy.url().should('include', '/assets');
     navBar.elements.topBarTitle().should('be.visible').and('contain.text', 'Activos');
 
-    // Act & Assert — Commercial -> Clients
+    // Act & Assert: Clientes
     navBar.navigateToClients();
     cy.url().should('include', '/quoting/clients');
     clientsPage.elements.heading().should('be.visible').and('have.text', 'Clientes');
 
-    // Act & Assert — Commercial -> Projects
+    // Act & Assert: Proyectos
     navBar.navigateToProjects();
     cy.url().should('include', '/quoting');
     navBar.elements.mainHeading().should('be.visible').and('have.text', 'Proyectos');
 
-    // Act & Assert — Commercial -> Catalog
+    // Act & Assert: Catálogo
     navBar.navigateToCatalog();
     cy.url().should('include', '/quoting/equipment');
     navBar.elements.mainHeading().should('be.visible').and('have.text', 'Catálogo');
@@ -108,7 +103,7 @@ describe('Smoke - HelioFi Critical UI Journeys', () => {
   });
 
   it('UI-SM-05 [State Transition][Positive] logs out authenticated installer and clears session cookie', () => {
-    // Arrange: perform a fresh login dedicated to this logout lifecycle test
+    // Arrange: fresh login just for this logout test
     cy.intercept('POST', '/api/v1/auth/logout/').as('logoutApi');
     cy.login();
     cy.url().should('include', '/dashboard/installer');
