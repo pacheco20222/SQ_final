@@ -1,4 +1,4 @@
-(node:88223) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(node:66190) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
 (Use `node --trace-deprecation ...` to show where the warning was created)
 newman
 
@@ -6,19 +6,19 @@ SQ_HelioFi
 
 ❏ Smoke
 ↳ API-SM-01 Login installer
-  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 149ms]
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 1.3kB, 200ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-SM-01 [EP][Positive] installer logs in and receives an access token
 
 ↳ API-SM-02 List own assets
-  GET http://localhost:8000/api/v1/assets/?page=1 [200 OK, 1.36kB, 49ms]
+  GET http://localhost:8000/api/v1/assets/?page=1 [200 OK, 1.36kB, 55ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-SM-02 [EP][Positive] installer lists own assets
 
 ↳ API-SM-03 Read asset detail
-  GET http://localhost:8000/api/v1/assets/4102b6e8-047d-4594-8ef2-dd0e90061a3e/ [200 OK, 1.32kB, 46ms]
+  GET http://localhost:8000/api/v1/assets/4102b6e8-047d-4594-8ef2-dd0e90061a3e/ [200 OK, 1.32kB, 47ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-SM-03 [EP][Positive] installer reads asset detail
@@ -28,19 +28,19 @@ SQ_HelioFi
   │ `Using "_" is deprecated. Use "require('lodash')" inst
   │ ead.`
   └
-  POST http://localhost:8000/api/v1/assets/ [201 Created, 625B, 51ms]
+  POST http://localhost:8000/api/v1/assets/ [201 Created, 625B, 50ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-SM-04 [EP][Positive] installer registers a simulated asset
 
 ↳ API-SM-05 Readings for owned asset
-  GET http://localhost:8000/api/v1/monitoring/readings/?asset_id=4102b6e8-047d-4594-8ef2-dd0e90061a3e [200 OK, 2.79kB, 14ms]
+  GET http://localhost:8000/api/v1/monitoring/readings/?asset_id=4102b6e8-047d-4594-8ef2-dd0e90061a3e [200 OK, 3.19kB, 23ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-SM-05 [EP][Positive] readings are returned for an owned asset
 
 ↳ API-SM-06 No token
-  GET http://localhost:8000/api/v1/assets/ [401 Unauthorized, 436B, 45ms]
+  GET http://localhost:8000/api/v1/assets/ [401 Unauthorized, 436B, 43ms]
   ✓  Common [POISED-Output] response time below 800 ms
   ✓  Common [POISED-Output] Content-Type is JSON
   ✓  API-SM-06 [POISED-Security][Negative] request without token is rejected
@@ -58,9 +58,9 @@ SQ_HelioFi
 ├─────────────────────────┼───────────────────┼───────────────────┤
 │              assertions │                18 │                 0 │
 ├─────────────────────────┴───────────────────┴───────────────────┤
-│ total run duration: 451ms                                       │
+│ total run duration: 519ms                                       │
 ├─────────────────────────────────────────────────────────────────┤
-│ total data received: 5.27kB (approx)                            │
+│ total data received: 5.67kB (approx)                            │
 ├─────────────────────────────────────────────────────────────────┤
-│ average response time: 59ms [min: 14ms, max: 149ms, s.d.: 42ms] │
+│ average response time: 69ms [min: 23ms, max: 200ms, s.d.: 59ms] │
 └─────────────────────────────────────────────────────────────────┘

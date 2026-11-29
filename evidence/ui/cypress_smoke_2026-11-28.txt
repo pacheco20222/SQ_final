@@ -24,11 +24,11 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
 
 
   Smoke - HelioFi Critical UI Journeys
-    ✓ UI-SM-01 [EP][Positive] renders login page and authentication controls (526ms)
-    ✓ UI-SM-02 [Decision Table][Positive] logs in with valid INSTALLER credentials (793ms)
-    ✓ UI-SM-03 [EP][Positive] navigates across main fleet and Commercial Cotizador sections (1492ms)
-    ✓ UI-SM-04 [EP][Positive] loads seeded Clients directory and opens New Client drawer (396ms)
-    ✓ UI-SM-05 [State Transition][Positive] logs out authenticated installer and clears session cookie (799ms)
+    ✓ UI-SM-01 [EP][Positive] renders login page and authentication controls (983ms)
+    ✓ UI-SM-02 [Decision Table][Positive] logs in with valid INSTALLER credentials (798ms)
+    ✓ UI-SM-03 [EP][Positive] navigates across main fleet and Commercial Cotizador sections (1414ms)
+    ✓ UI-SM-04 [EP][Positive] loads seeded Clients directory and opens New Client drawer (367ms)
+    ✓ UI-SM-05 [State Transition][Positive] logs out authenticated installer and clears session cookie (808ms)
 
 
   5 passing (4s)

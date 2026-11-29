@@ -25,13 +25,13 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
 
   Regression - Authentication Decision Table & Route Guards
     Data-Driven Login Validation (Synchronous Fixture: users.invalid)
-      ✓ UI-RG-01 [Decision Table][Negative] rejects login for valid email with wrong password (Rule R2) (1115ms)
-      ✓ UI-RG-02 [Decision Table][Negative] rejects login for unregistered email address (Rule R3 anti-enumeration) (726ms)
-      ✓ UI-RG-03 [Decision Table][Negative] rejects login for empty email field with non-empty password (Rule R4a) (529ms)
-      ✓ UI-RG-04 [Decision Table][Negative] rejects login for valid email with empty password field (Rule R4b) (526ms)
+      ✓ UI-RG-01 [Decision Table][Negative] rejects login for valid email with wrong password (Rule R2) (1154ms)
+      ✓ UI-RG-02 [Decision Table][Negative] rejects login for unregistered email address (Rule R3 anti-enumeration) (710ms)
+      ✓ UI-RG-03 [Decision Table][Negative] rejects login for empty email field with non-empty password (Rule R4a) (518ms)
+      ✓ UI-RG-04 [Decision Table][Negative] rejects login for valid email with empty password field (Rule R4b) (535ms)
     Route Protection & Session State Transitions
-      ✓ UI-RG-05 [State Transition][Negative] redirects unauthenticated visitor from protected route to /login (134ms)
-      ✓ UI-RG-06 [State Transition][Edge] transitions user back to /login when API and refresh return 401 (1017ms)
+      ✓ UI-RG-05 [State Transition][Negative] redirects unauthenticated visitor from protected route to /login (139ms)
+      ✓ UI-RG-06 [State Transition][Edge] transitions user back to /login when API and refresh return 401 (958ms)
 
 
   6 passing (4s)
@@ -58,13 +58,13 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
 
 
   Regression - Clients CRM CRUD, Boundaries & Fault Tolerance
-    ✓ UI-RG-07 [EP][Positive] completes Create -> Search -> Edit -> Delete lifecycle for a Client (3897ms)
-    ✓ UI-RG-08 [BVA][Negative] rejects client creation when required name is empty (0 chars, min-1) (1050ms)
-    ✓ UI-RG-09 [BVA][Edge] rejects 256-char client name (max+1) and accepts 255-char name (max) (2723ms)
-    ✓ UI-RG-10 [EP][Negative] rejects domain-less email loaded asynchronously via cy.fixture (1518ms)
-    ✓ UI-RG-11 [Error Guessing][Edge] prompts discard confirmation on Escape and preserves special characters on cancel (1984ms)
-    ✓ UI-RG-12 [Error Guessing][Negative] displays friendly LoadError banner on HTTP 500 and recovers on Retry (1418ms)
-    ✓ UI-RG-13 [State Transition][Edge] renders empty state and locks email for portal-invited client (Exploratory BUG-01) (720ms)
+    ✓ UI-RG-07 [EP][Positive] completes Create -> Search -> Edit -> Delete lifecycle for a Client (3913ms)
+    ✓ UI-RG-08 [BVA][Negative] rejects client creation when required name is empty (0 chars, min-1) (1031ms)
+    ✓ UI-RG-09 [BVA][Edge] rejects 256-char client name (max+1) and accepts 255-char name (max) (2689ms)
+    ✓ UI-RG-10 [EP][Negative] rejects domain-less email loaded asynchronously via cy.fixture (1506ms)
+    ✓ UI-RG-11 [Error Guessing][Edge] prompts discard confirmation on Escape and preserves special characters on cancel (1962ms)
+    ✓ UI-RG-12 [Error Guessing][Negative] displays friendly LoadError banner on HTTP 500 and recovers on Retry (1432ms)
+    ✓ UI-RG-13 [State Transition][Edge] renders empty state and locks email for portal-invited client (Exploratory BUG-01) (710ms)
 
 
   7 passing (13s)

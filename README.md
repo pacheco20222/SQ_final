@@ -13,8 +13,7 @@ SUT: HelioFi OS (solar monitoring + quoting). Django REST API + React UI.
 | `ui-cypress/` | UI tests (Cypress). Specs live in `ui-cypress/cypress/e2e/{smoke,regression}`, POM in `cypress/pages` |
 | `exploratory/` | `charters/`, `session-notes/`, `bug-reports/` |
 | `evidence/` | Real run outputs per level |
-| `docs/` | `Test_Plans.xlsx`, `AI_USAGE_LOG.md`, `drafts/`, final PDF + slides |
-| `.claude/` | `/sq-present` live-demo skill and `sq-auditor` quality-gate agent (declared AI use) |
+| `docs/` | `Project_Document.pdf`, `Test_Plans.xlsx`, `AI_USAGE_LOG.md` |
 
 ## Prerequisites (versions used)
 Node 24.17.0, npm 11.13.0, Docker. SUT: Python 3.12, Django 5.2.18, PostgreSQL 16, Redis 7 (all in Docker).
